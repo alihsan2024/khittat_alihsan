@@ -1,0 +1,374 @@
+{
+  "health-medical-assistance": {
+    "sourceNode": "103:2",
+    "title": "Health & Medical Assistance",
+    "category": "Health",
+    "status": "cases assessed weekly",
+    "brief": "Working with public hospitals in North Lebanon, we settle the fees that stand between a patient and their treatment — chemotherapy, cataract surgery, hearing aids and prosthetic limbs. Every case is assessed on need and paid directly to the provider.",
+    "cta": "Fund a treatment",
+    "stats": [
+      ["Direct", "paid to the hospital, never in cash"],
+      ["4", "treatment types funded"],
+      ["Public", "hospital partnerships"],
+      ["Any", "amount contributes to a case"]
+    ],
+    "overviewTitle": "Helping people reach care they cannot afford",
+    "paragraphs": [
+      "For many vulnerable families in Lebanon, a serious medical need becomes an overwhelming financial one. Through our Health & Medical Assistance Programme we help patients in North Lebanon access essential treatment that would otherwise be out of reach.",
+      "We work in partnership with public hospitals and licensed suppliers. Support is provided by settling eligible hospital and medical fees directly with the provider, never as cash to the patient, so every payment is traceable to an invoice and a named case.",
+      "Every case is assessed according to need, allowing support to reach people facing both a serious health challenge and real financial hardship."
+    ],
+    "quote": "Your donation, whatever its size, can help make essential medical care possible for someone who urgently needs it.",
+    "quoteNote": "Assessed, invoiced, paid direct and documented.",
+    "timelineTitle": "HOW A CASE MOVES",
+    "timeline": [
+      ["Referral", "Case reaches us from a hospital or the community"],
+      ["Assessment", "Medical file and household means verified"],
+      ["Payment", "Fees settled directly with the provider"],
+      ["Follow-up", "Outcome recorded and reported"]
+    ],
+    "facts": [
+      ["Location", "North Lebanon public hospitals"],
+      [
+        "Beneficiaries",
+        "Patients facing serious illness and financial hardship"
+      ],
+      ["Frequency", "Rolling, as cases are referred"],
+      ["Treatment types", "Chemo, cataracts, hearing, prosthetics"],
+      ["Contribution", "Any amount, pooled per case"],
+      ["Zakat eligible", "Yes"],
+      ["Reporting", "Invoices, case notes and outcome summary"]
+    ],
+    "cardsEyebrow": "WHAT WE FUND",
+    "cardsTitle": "Four treatments, paid directly to the provider",
+    "cardsIntro": "Each treatment type has its own referral route, its own cost range and its own evidence trail. Money is never handed to a patient — it settles an invoice with a hospital or a licensed supplier.",
+    "cards": [
+      {
+        "title": "Chemotherapy",
+        "body": "We settle chemotherapy fees with partner public hospitals so a patient can begin or continue a course rather than break treatment halfway through.",
+        "meta": "Cost varies by course"
+      },
+      {
+        "title": "Eye cataract surgery",
+        "body": "A short, routine operation that restores sight. We fund the surgery, the lens and the follow-up appointment for patients who cannot meet the hospital fee.",
+        "meta": "Per eye, fixed fee"
+      },
+      {
+        "title": "Hearing aids",
+        "body": "Assessment, fitting and the device itself, supplied through licensed audiologists. Most cases are children and elderly people who have gone years without one.",
+        "meta": "Per device, incl. fitting"
+      },
+      {
+        "title": "Prosthetic limbs",
+        "body": "Fitting, the limb itself and the rehabilitation that follows, so a patient can return to work and move independently again.",
+        "meta": "Per limb, incl. rehab"
+      }
+    ],
+    "assurance": "Assessed on need. Settled with the provider. Every payment traceable to an invoice.",
+    "actionTitle": "See what treatment changes",
+    "galleryTitle": "Every case, documented",
+    "partnerTitle": "Fund medical cases through a partner who pays the hospital direct",
+    "partnerIntro": "INGOs, UN agencies, foundations and institutional donors fund medical caseloads they cannot administer directly. You keep the donor relationship and the reporting obligation. We assess, settle with the provider, document and hand you the evidence."
+  },
+  "ramadan": {
+    "sourceNode": "107:2",
+    "title": "Ramadan",
+    "category": "Seasonal",
+    "status": "running every night of ramadan",
+    "brief": "Food packs before the month begins, hot iftar and suhur through it, Zakat al-Fitr and Eid gifts at the end of it. Eight ways to give across Ramadan, all delivered by our own team across North Lebanon.",
+    "cta": "Give this Ramadan",
+    "stats": [
+      ["8", "ways to give this Ramadan"],
+      ["30", "nights of iftar and suhur"],
+      ["Before Eid", "Zakat al-Fitr distributed in time"],
+      ["Day 1", "food packs land before the month starts"]
+    ],
+    "overviewTitle": "The whole month, planned in advance",
+    "paragraphs": [
+      "Ramadan is the heaviest month in our calendar and the one families feel most acutely. Food prices rise, households stretch further, and the difference between a full table and an empty one comes down to timing.",
+      "So we work backwards from the calendar. Food packs are assessed and delivered before the first fast. Hot iftar and suhur run every night from our kitchen. Zakat al-Fitr is collected early enough to reach families before the Eid prayer, not after it.",
+      "Zakat al-Mal, Fidya and Kaffarah are handled separately, calculated properly and distributed to those who qualify under the recognised categories."
+    ],
+    "quote": "Give once and cover a family for the whole month, or choose a single night.",
+    "quoteNote": "Zakat al-Fitr closes three days before Eid so it arrives in time.",
+    "timelineTitle": "THE MONTH, IN ORDER",
+    "timeline": [
+      ["Before", "Assessment and food pack distribution"],
+      ["Nightly", "Iftar and suhur from the kitchen"],
+      ["Last 10", "Zakat al-Fitr collected and distributed"],
+      ["Eid", "Gifts delivered to sponsored children"]
+    ],
+    "facts": [
+      ["Location", "Tripoli, Akkar and Minieh-Danniyeh"],
+      [
+        "Beneficiaries",
+        "Poor and needy families, widows, orphans, refugees, elderly"
+      ],
+      ["Frequency", "Every night of Ramadan, plus before and after"],
+      ["Ways to give", "8"],
+      ["Zakat al-Fitr deadline", "3 days before Eid"],
+      ["Zakat eligible", "Yes"],
+      ["Reporting", "Nightly counts, distribution sheets and footage"]
+    ],
+    "cardsEyebrow": "WAYS TO GIVE",
+    "cardsTitle": "Eight ways to give across the month",
+    "cardsIntro": "Each one runs on its own timetable. Food packs and Zakat al-Fitr are deadline-driven; iftar and suhur run every night. Zakat al-Mal, Fidya and Kaffarah are calculated separately and distributed to those who qualify.",
+    "cards": [
+      {
+        "title": "Food packs",
+        "body": "Pantry staples and cooking essentials sized to carry a household through the month, assessed and delivered before the first fast.",
+        "meta": "Delivered before Day 1"
+      },
+      {
+        "title": "Iftar",
+        "body": "A hot, home-style meal cooked in our kitchen and delivered at sunset to families, widows, orphans and elderly people.",
+        "meta": "Every night"
+      },
+      {
+        "title": "Suhur",
+        "body": "The pre-dawn meal, prepared overnight and delivered before fajr to households who would otherwise fast without it.",
+        "meta": "Every night"
+      },
+      {
+        "title": "Date packs",
+        "body": "Dates for opening the fast, boxed and distributed alongside food packs and at the mosque.",
+        "meta": "Distributed with packs"
+      },
+      {
+        "title": "Eid gifts",
+        "body": "A gift for every sponsored child, delivered on Eid morning so the day feels like the day it should.",
+        "meta": "Eid morning"
+      },
+      {
+        "title": "Zakat al-Fitr",
+        "body": "Collected and distributed to eligible families in time for the Eid prayer, not after it. Collection closes three days before Eid.",
+        "meta": "Closes 3 days before Eid"
+      },
+      {
+        "title": "Zakat al-Mal",
+        "body": "Calculated on your wealth and distributed locally in full to those who qualify under the recognised categories.",
+        "meta": "Zakat calculator available"
+      },
+      {
+        "title": "Fidya & Kaffarah",
+        "body": "For missed or broken fasts. Converted into meals and distributed on your behalf, with the count confirmed back to you.",
+        "meta": "Priced per missed day"
+      }
+    ],
+    "assurance": "Committed early, delivered on the calendar, reported weekly through the month.",
+    "actionTitle": "See the month as it happens",
+    "galleryTitle": "The whole month, photographed",
+    "partnerTitle": "Run your Ramadan appeal through a team already cooking every night",
+    "partnerIntro": "Ramadan is the month most organisations need delivery capacity and have the least. We already run the kitchen, the assessment lists and the distribution teams. You keep the donor relationship and the reporting obligation; we deliver and document."
+  },
+  "winter-appeal": {
+    "sourceNode": "111:2",
+    "title": "Winter Appeal",
+    "category": "Seasonal",
+    "status": "distributing november to march",
+    "brief": "Winter in Akkar and the northern mountains means snow, no heating and rooms that never dry out. Fuel, blankets, clothing, shelter repairs, food packs and hot meals — assessed before the cold arrives and delivered through to March.",
+    "cta": "Fund winter support",
+    "stats": [
+      ["Nov–Mar", "the distribution window"],
+      ["6", "kinds of winter support"],
+      ["Akkar", "and the northern mountains"],
+      ["Assessed", "before the first cold snap"]
+    ],
+    "overviewTitle": "Cold is a deadline, not a season",
+    "paragraphs": [
+      "Winter in North Lebanon is not mild. Akkar and the mountain villages take snow, and thousands of households sit it out in unheated rooms, informal shelters and buildings that were never built to hold warmth.",
+      "Fuel is the first thing a struggling household stops buying, and the one thing it cannot do without. Damp turns into chest infections, and a family that was coping in October is in real trouble by January.",
+      "So the assessment happens in autumn, before prices spike and roads close. Distribution then runs from November through to March, with shelter repairs prioritised for households whose roofs will not hold."
+    ],
+    "quote": "Fuel, blankets, clothing, shelter, food and hot meals — the six things that get a household through to spring.",
+    "quoteNote": "Assessed in autumn. Delivered through the cold.",
+    "timelineTitle": "THE WINTER TIMELINE",
+    "timeline": [
+      ["Sept–Oct", "Households assessed, shelter needs surveyed"],
+      ["November", "Fuel, blankets and clothing distributed"],
+      ["Dec–Feb", "Fuel top-ups and hot meals through the cold"],
+      ["March", "Final round and post-winter review"]
+    ],
+    "facts": [
+      ["Location", "Akkar, Minieh-Danniyeh and the mountain villages"],
+      [
+        "Beneficiaries",
+        "Households in unheated homes, informal shelters and tented settlements"
+      ],
+      ["Frequency", "November to March"],
+      ["Kinds of support", "6"],
+      ["Assessment window", "September to October"],
+      ["Zakat eligible", "Yes"],
+      ["Reporting", "Distribution sheets, photographs and shelter surveys"]
+    ],
+    "cardsEyebrow": "WHAT IT COVERS",
+    "cardsTitle": "Six things that get a household to spring",
+    "cardsIntro": "Assessed together, delivered separately. A household in a tented settlement needs different support to one in an unheated apartment, and the survey decides which of the six they receive.",
+    "cards": [
+      {
+        "title": "Heating fuel",
+        "body": "Diesel or wood delivered to the door, with top-ups through the coldest weeks. The first thing a struggling household stops buying and the one it cannot manage without.",
+        "meta": "Top-ups through the season"
+      },
+      {
+        "title": "Blankets",
+        "body": "Heavy winter blankets and mattresses, sized to the household, distributed at the start of the cold rather than in the middle of it.",
+        "meta": "Per household"
+      },
+      {
+        "title": "Clothing",
+        "body": "Winter coats, boots and thermals, with children’s sizes prioritised. Sorted against the household survey so families receive what actually fits.",
+        "meta": "Children prioritised"
+      },
+      {
+        "title": "Shelter repairs",
+        "body": "Plastic sheeting, roof repairs, sealing and drainage for homes and informal shelters that will not hold through a storm.",
+        "meta": "Surveyed in autumn"
+      },
+      {
+        "title": "Food packs",
+        "body": "Pantry staples for households cut off by snow or unable to reach a market for days at a time.",
+        "meta": "Monthly through winter"
+      },
+      {
+        "title": "Hot meals",
+        "body": "Cooked meals from the Community Kitchen, delivered to households with no means to cook and to families displaced by a storm.",
+        "meta": "From the Community Kitchen"
+      }
+    ],
+    "assurance": "Surveyed in autumn, delivered November to March, reported every round.",
+    "actionTitle": "See a winter round",
+    "galleryTitle": "Every round, photographed",
+    "partnerTitle": "Deliver your winter response through a team already on the mountain roads",
+    "partnerIntro": "Winter response is a logistics problem before it is a funding one. We hold the assessed household lists, the suppliers and the vehicles that reach villages once the snow starts. You keep the donor relationship and the reporting obligation; we deliver and document."
+  },
+  "lebanon-community-kitchen": {
+    "sourceNode": "70:2",
+    "title": "Lebanon Community Kitchen",
+    "category": "Food Security",
+    "status": "running every weekday",
+    "brief": "Every weekday of the year, in Meryata, North Lebanon, our kitchen cooks 250 home-style family meals and delivers them to households that cannot put a nutritious meal on the table — Palestinian refugees, Syrian refugees and Lebanese families alike.",
+    "cta": "Fund meals",
+    "stats": [
+      ["330,000+", "meals since 2018"],
+      ["250", "meals every weekday"],
+      ["52 wks", "the kitchen never closes"],
+      ["USD 6", "feeds a whole family"]
+    ],
+    "overviewTitle": "Food, cooked the way a family would cook it",
+    "paragraphs": [
+      "In Meryata, North Lebanon, the Lebanon Community Kitchen prepares freshly cooked, home-cooking-style family meals for people facing hardship throughout the year. Every weekday the kitchen prepares 250 meals for vulnerable members of the community.",
+      "For many families, putting a nutritious meal on the table has become a daily struggle. Rising living costs and limited household incomes force families to cut either the quality or the quantity of what they eat. The kitchen answers that with wholesome, family-sized meals that carry more than food — they carry care, stability and dignity.",
+      "It runs continuously rather than only during Ramadan or emergencies, so families can rely on it when they need it most."
+    ],
+    "quote": "$6 provides one family meal. Your generosity can provide many more.",
+    "quoteNote": "Cooked, packed and delivered the same day.",
+    "timelineTitle": "A DELIVERY DAY",
+    "timeline": [
+      ["06:00", "Cooking starts"],
+      ["11:00", "250 meals packed"],
+      ["14:00", "Delivered to households"],
+      ["Same day", "Counts and footage logged"]
+    ],
+    "facts": [
+      ["Location", "Meryata, North Lebanon"],
+      [
+        "Beneficiaries",
+        "Poor and needy families, widows, orphans, refugees, elderly"
+      ],
+      ["Frequency", "Every weekday, year-round"],
+      ["Meals per day", "250"],
+      ["Cost per family meal", "USD 6"],
+      ["Zakat eligible", "Yes"],
+      ["Reporting", "Monthly meal counts + field footage"]
+    ],
+    "cardsEyebrow": "WHO IT SERVES",
+    "cardsTitle": "One kitchen, three communities",
+    "cardsIntro": "The kitchen does not ask where a family is from. Households are identified by our field team on need alone, and the same meal goes to all of them.",
+    "cards": [
+      {
+        "title": "Lebanese Host Communities",
+        "body": "Widows, orphans, elderly people and families in the surrounding villages whose incomes were erased by the collapse.",
+        "meta": ""
+      },
+      {
+        "title": "Palestinian Refugees",
+        "body": "Families in and around Beddawi camp and the informal gatherings of the north, many in a third or fourth generation of displacement.",
+        "meta": ""
+      },
+      {
+        "title": "Syrian Refugees",
+        "body": "Households displaced since 2011, living in rented rooms and informal settlements across Akkar and Minieh-Danniyeh.",
+        "meta": ""
+      }
+    ],
+    "assurance": "Same assessment. Same meal. Same follow-up. Need is the only criterion.",
+    "actionTitle": "See it being cooked and delivered",
+    "galleryTitle": "Every week, photographed",
+    "partnerTitle": "Use our kitchen as your delivery mechanism in North Lebanon",
+    "partnerIntro": "INGOs, UN agencies, foundations and institutional donors fund the kitchen to reach populations they cannot service directly. You keep the donor relationship and the reporting obligation. We cook, deliver, document and hand you the evidence."
+  },
+  "orphan-sponsorship": {
+    "sourceNode": "99:2",
+    "title": "Orphan Sponsorship",
+    "category": "Orphan Care",
+    "status": "100+ orphans sponsored",
+    "brief": "For $80 a month, a sponsored orphan and their household receive supermarket vouchers, help with bills, medication and school costs. Every household is assessed before sponsorship begins, visited monthly by a named case worker, and reported back to you.",
+    "cta": "Sponsor an orphan",
+    "stats": [
+      ["100+", "orphans sponsored this year"],
+      ["USD 80", "minimum monthly sponsorship"],
+      ["Monthly", "case worker visits"],
+      ["4", "sponsor reports a year"]
+    ],
+    "overviewTitle": "Sponsorship that comes with a case worker",
+    "paragraphs": [
+      "In North Lebanon, many orphaned children live in households that cannot meet their basic needs. Through the Orphan Sponsorship Programme we provide ongoing assistance so that sponsored children and their families live with greater stability and dignity.",
+      "Every family is visited and assessed by our team before sponsorship begins. A case worker is then assigned to the household and returns every month to check that the support still matches the need. Assistance may include supermarket vouchers, utility bills, medication and educational support.",
+      "This year alone we have supported more than 100 orphans across North Lebanon. Sponsorship is a commitment to stand beside a child, not a one-off transfer."
+    ],
+    "quote": "$80 provides one month of sponsorship for an orphan and their household.",
+    "quoteNote": "Assessed before it starts. Visited every month. Reported four times a year.",
+    "timelineTitle": "A SPONSORSHIP YEAR",
+    "timeline": [
+      ["Week 1", "Household assessed and matched"],
+      ["Monthly", "Case worker home visit"],
+      ["Quarterly", "Sponsor report issued"],
+      ["Year end", "Reassessment and renewal"]
+    ],
+    "facts": [
+      ["Location", "Tripoli, Akkar and Minieh-Danniyeh"],
+      ["Beneficiaries", "Orphaned children and the households caring for them"],
+      ["Frequency", "Monthly visits, year-round"],
+      ["Orphans supported", "100+"],
+      ["Cost per orphan", "USD 80 per month"],
+      ["Zakat eligible", "Yes"],
+      ["Reporting", "Quarterly sponsor report + photographs"]
+    ],
+    "cardsEyebrow": "CASE WORK AND REPORTING",
+    "cardsTitle": "A named case worker, and reports you actually receive",
+    "cardsIntro": "Sponsorship here is case-managed, not just funded. Every household has an assessment on file, a case worker who returns each month, and a reporting schedule you do not have to chase.",
+    "cards": [
+      {
+        "title": "Assessment & matching",
+        "body": "Before any sponsorship begins our team visits the household, verifies the child’s status and records the family’s circumstances. You are matched to a real assessed case, not a name on a list.",
+        "meta": ""
+      },
+      {
+        "title": "Your named case worker",
+        "body": "Every sponsored household is assigned a case worker who returns each month, checks that vouchers, bills, medication and school costs still match the need, and escalates anything urgent the same week.",
+        "meta": ""
+      },
+      {
+        "title": "The reports you receive",
+        "body": "Four times a year: the child’s photograph, school progress, health notes and a plain breakdown of how the money was spent. Sent on schedule, in English or Arabic.",
+        "meta": ""
+      }
+    ],
+    "assurance": "Assessed before it starts. Visited every month. Reported four times a year.",
+    "actionTitle": "See a sponsorship visit",
+    "galleryTitle": "Every visit, documented",
+    "partnerTitle": "Use our case workers as your monitoring network in North Lebanon",
+    "partnerIntro": "INGOs, UN agencies, foundations and institutional donors fund orphan caseloads they cannot case-manage directly. You keep the donor relationship and the reporting obligation. We assess, visit, document and hand you the evidence."
+  }
+}

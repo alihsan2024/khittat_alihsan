@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { useAppSelector, useAppDispatch } from '@/lib/store/hooks'
+import { getCartProjectTitle } from '@/lib/campaign-localization'
 import type { CartItem } from '@/lib/types/cart'
 import Button from '../components/Button'
 import { supabase } from '@/lib/supabase'
@@ -357,7 +358,7 @@ export default function CheckoutPage() {
                     >
                       <div className='flex-1'>
                         <p className='text-sm font-medium text-gray-900 dark:text-white'>
-                          {i.projectTitle}
+                          {getCartProjectTitle(i, locale)}
                         </p>
                         {i.label && (
                           <p className='mt-0.5 text-xs text-gray-600 dark:text-gray-400'>

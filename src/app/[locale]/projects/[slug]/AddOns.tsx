@@ -3,6 +3,7 @@
 import { toast } from 'sonner'
 import Button from '../../components/Button'
 import { useAppDispatch } from '@/lib/store/hooks'
+import { getCartTitles } from '@/lib/campaign-localization'
 import { addItem } from '@/lib/store/cartSlice'
 import type { Project } from '@/lib/types/project'
 import type { CartItem } from '@/lib/types/cart'
@@ -21,6 +22,7 @@ export default function AddOns({ project, isArabic, className }: AddOnsProps) {
       projectId: project.id,
       projectSlug: project.slug,
       projectTitle: project.title,
+      ...getCartTitles(project),
       projectImageUrl: project.image_url,
       amount,
       currency: 'USD',

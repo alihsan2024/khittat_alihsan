@@ -12,6 +12,32 @@ import { MAINTENANCE_HEADER } from '@/src/maintenance'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import './globals.css'
+import './revamp.css'
+import './site-chrome.css'
+import './project-page.css'
+import './info-pages.css'
+import { CurrencyProvider } from './components/CurrencyContext'
+
+const inter = localFont({
+  src: [
+    { path: '../../../public/fonts/Inter-400.ttf', weight: '400' },
+    { path: '../../../public/fonts/Inter-500.ttf', weight: '500' },
+    { path: '../../../public/fonts/Inter-600.ttf', weight: '600' },
+    { path: '../../../public/fonts/Inter-700.ttf', weight: '700' }
+  ],
+  variable: '--font-inter',
+  display: 'swap'
+})
+const cairo = localFont({
+  src: [
+    { path: '../../../public/fonts/Cairo-400.ttf', weight: '400' },
+    { path: '../../../public/fonts/Cairo-500.ttf', weight: '500' },
+    { path: '../../../public/fonts/Cairo-600.ttf', weight: '600' },
+    { path: '../../../public/fonts/Cairo-700.ttf', weight: '700' }
+  ],
+  variable: '--font-cairo',
+  display: 'swap'
+})
 
 const avenir = localFont({
   src: [
@@ -107,7 +133,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
-      className={`${avenir.variable} scroll-smooth`}
+      className={`${avenir.variable} ${inter.variable} ${cairo.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <body className='flex min-h-screen flex-col'>
@@ -117,30 +143,36 @@ export default async function RootLayout({
               enableSystem={false}
               attribute='class'
               defaultTheme='light'
+              forcedTheme='light'
               themes={['light', 'dark']}
             >
               <NextIntlClientProvider locale={locale} messages={messages}>
-                <NextTopLoader
-                  initialPosition={0.08}
-                  crawlSpeed={200}
-                  height={3}
-                  crawl={true}
-                  easing='ease'
-                  speed={200}
-                  shadow='0 0 10px #2299DD,0 0 5px #2299DD'
-                  color='var(--primary)'
-                  showSpinner={false}
-                />
-                {!isMaintenance && <Header locale={locale} />}
-                <main
-                  className={
-                    isMaintenance ? 'flex-1' : 'mx-auto max-w-screen-2xl flex-1'
-                  }
-                >
-                  {children}
-                </main>
-                {!isMaintenance && <Footer />}
-                <Toaster />
+                <CurrencyProvider>
+                  <NextTopLoader
+                    initialPosition={0.08}
+                    crawlSpeed={200}
+                    height={3}
+                    crawl={true}
+                    easing='ease'
+                    speed={200}
+                    shadow='0 0 10px #2299DD,0 0 5px #2299DD'
+                    color='var(--primary)'
+                    showSpinner={false}
+                  />
+                  {!isMaintenance && <Header locale={locale} />}
+                  <main
+                    id='main-content'
+                    className={
+                      isMaintenance
+                        ? 'w-full flex-1'
+                        : 'site-main w-full flex-1'
+                    }
+                  >
+                    {children}
+                  </main>
+                  {!isMaintenance && <Footer />}
+                  <Toaster />
+                </CurrencyProvider>
               </NextIntlClientProvider>
             </ThemeProvider>
           </CartProvider>

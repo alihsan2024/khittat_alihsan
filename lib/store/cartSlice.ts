@@ -24,7 +24,10 @@ const cartSlice = createSlice({
       })
 
       if (existingIndex >= 0) {
-        state.items[existingIndex].amount = action.payload.amount
+        state.items[existingIndex] = {
+          ...state.items[existingIndex],
+          ...action.payload
+        }
       } else {
         state.items.push(action.payload)
       }
@@ -45,6 +48,20 @@ const cartSlice = createSlice({
         item.amount = action.payload.amount
       }
     },
+    updateItemAmountByIndex: (
+      state,
+      action: PayloadAction<{ index: number; amount: number }>
+    ) => {
+      const { index, amount } = action.payload
+      if (
+        state.items[index] &&
+        Number.isFinite(amount) &&
+        amount >= 1 &&
+        amount <= 1000000
+      ) {
+        state.items[index].amount = Math.round(amount * 100) / 100
+      }
+    },
     clearCart: state => {
       state.items = []
     },
@@ -58,6 +75,7 @@ export const {
   addItem,
   removeItem,
   updateItemAmount,
+  updateItemAmountByIndex,
   clearCart,
   removeItemByIndex
 } = cartSlice.actions

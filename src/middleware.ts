@@ -13,6 +13,10 @@ import {
   maintenanceBypassToken
 } from './maintenance'
 import { localePrefix } from './navigation'
+import {
+  createMaintenanceSession,
+  verifyMaintenanceSession
+} from './maintenance-session'
 type CustomMiddleware = (req: NextRequest) => Promise<NextRequest>
 const customMiddleware: CustomMiddleware = async req => {
   console.log('Custom middleware executed before next-intl')
@@ -41,8 +45,11 @@ function resolveLocale(req: NextRequest): string {
  * Returns a response when the request should be gated, or `null` to let the
  * request continue to the real site.
  */
-function maintenanceGate(req: NextRequest): NextResponse | null {
-  if (!isMaintenanceEnabled()) return null
+async function maintenanceGate(req: NextRequest): Promise<NextResponse | null> {
+  const explicitMaintenance = /^\/(en|ar)\/maintenance\/?$/.test(
+    req.nextUrl.pathname
+  )
+  if (!isMaintenanceEnabled() && !explicitMaintenance) return null
 
   const { pathname, searchParams } = req.nextUrl
   if (isExemptPath(pathname)) return null
@@ -54,17 +61,26 @@ function maintenanceGate(req: NextRequest): NextResponse | null {
     const cleanUrl = req.nextUrl.clone()
     cleanUrl.searchParams.delete(MAINTENANCE_PREVIEW_PARAM)
     const res = NextResponse.redirect(cleanUrl)
-    res.cookies.set(MAINTENANCE_BYPASS_COOKIE, token, {
-      httpOnly: true,
-      sameSite: 'lax',
-      path: '/',
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: MAINTENANCE_BYPASS_MAX_AGE
-    })
+    res.cookies.set(
+      MAINTENANCE_BYPASS_COOKIE,
+      await createMaintenanceSession(),
+      {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: req.nextUrl.protocol === 'https:',
+        maxAge: MAINTENANCE_BYPASS_MAX_AGE
+      }
+    )
     return res
   }
 
-  if (token && req.cookies.get(MAINTENANCE_BYPASS_COOKIE)?.value === token) {
+  if (
+    !explicitMaintenance &&
+    (await verifyMaintenanceSession(
+      req.cookies.get(MAINTENANCE_BYPASS_COOKIE)?.value || ''
+    ))
+  ) {
     return null
   }
 
@@ -88,8 +104,13 @@ function maintenanceGate(req: NextRequest): NextResponse | null {
 export default async function middleware(
   req: NextRequest
 ): Promise<ReturnType<typeof intlMiddleware>> {
+  if (
+    req.nextUrl.pathname === '/api' ||
+    req.nextUrl.pathname.startsWith('/api/')
+  )
+    return NextResponse.next()
   await customMiddleware(req)
-  return maintenanceGate(req) ?? intlMiddleware(req)
+  return (await maintenanceGate(req)) ?? intlMiddleware(req)
 }
 
 export const config = {

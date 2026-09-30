@@ -14,6 +14,7 @@ export const pathnames = {
   '/projects/[slug]': '/projects/[slug]',
   '/orphan-child-sponsorship': '/orphan-child-sponsorship',
   '/contact': '/contact',
+  '/partner-with-us': '/partner-with-us',
   '/faq': '/faq',
   '/admin': '/admin',
   '/admin/login': '/admin/login',

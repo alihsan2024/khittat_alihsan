@@ -1,279 +1,340 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import * as Dialog from '@radix-ui/react-dialog'
+import {
+  FiShoppingBag,
+  FiX,
+  FiTrash2,
+  FiArrowRight,
+  FiHeart
+} from 'react-icons/fi'
 import { Link, useRouter } from '@/src/navigation'
-import { FiShoppingCart, FiX, FiTrash2, FiPlus, FiMinus } from 'react-icons/fi'
 import { useAppSelector, useAppDispatch } from '@/lib/store/hooks'
 import {
   removeItemByIndex,
   clearCart,
-  updateItemAmount
+  updateItemAmountByIndex
 } from '@/lib/store/cartSlice'
-import { toast } from 'sonner'
-import Button from './Button'
-import { cn } from '@/lib/utils'
+import { getCartProjectTitle } from '@/lib/campaign-localization'
+import type { CartItem } from '@/lib/types/cart'
 import { useCartContext } from './CartContext'
+import { useCurrency } from './CurrencyContext'
+import Button from './Button'
 
-interface CartSidebarProps {
-  isArabic: boolean
+function BasketCard({
+  item,
+  index,
+  ar,
+  close
+}: {
+  item: CartItem
+  index: number
+  ar: boolean
+  close: () => void
+}) {
+  const title = getCartProjectTitle(item, ar ? 'ar' : 'en')
+  const dispatch = useAppDispatch()
+  const { currency, fromUsd } = useCurrency()
+  const [draft, setDraft] = useState(String(item.amount))
+  const [error, setError] = useState('')
+  useEffect(() => {
+    setDraft(String(item.amount))
+    setError('')
+  }, [item.amount])
+  const minimum =
+    item.projectSlug === 'orphan-sponsorship' && !item.label ? 80 : 1
+  function update() {
+    const amount = Number(draft)
+    if (
+      !draft ||
+      !Number.isFinite(amount) ||
+      amount < minimum ||
+      amount > 1000000 ||
+      !/^\d+(\.\d{1,2})?$/.test(draft)
+    ) {
+      setError(
+        ar
+          ? `الحد الأدنى ${minimum} ${item.currency}`
+          : `Enter ${minimum}–1,000,000 ${item.currency}, with up to 2 decimals.`
+      )
+      setDraft(String(item.amount))
+      return
+    }
+    dispatch(updateItemAmountByIndex({ index, amount }))
+    setError('')
+  }
+  return (
+    <article className='basket-card'>
+      <div className='basket-card-top'>
+        <Link
+          className='basket-image'
+          href={{
+            pathname: '/projects/[slug]',
+            params: { slug: item.projectSlug }
+          }}
+          onClick={close}
+          aria-label={title}
+        >
+          {item.projectImageUrl ? (
+            <Image src={item.projectImageUrl} alt='' fill sizes='64px' />
+          ) : (
+            <FiHeart />
+          )}
+        </Link>
+        <div className='basket-card-copy'>
+          <span className='basket-card-kind'>
+            {item.label
+              ? ar
+                ? 'إضافة اختيارية'
+                : 'Optional add-on'
+              : ar
+                ? 'تبرع لمرة واحدة'
+                : 'One-time donation'}
+          </span>
+          <Link
+            href={{
+              pathname: '/projects/[slug]',
+              params: { slug: item.projectSlug }
+            }}
+            onClick={close}
+          >
+            <h3 title={title}>{title}</h3>
+          </Link>
+          {item.label && <p>{item.label}</p>}
+          <div className='basket-amount-row'>
+            <label className='sr-only' htmlFor={`basket-amount-${index}`}>
+              {ar ? 'مبلغ التبرع' : 'Donation amount'}
+            </label>
+            <div className='basket-amount-input'>
+              <span>{item.currency}</span>
+              <input
+                id={`basket-amount-${index}`}
+                type='number'
+                min={minimum}
+                max='1000000'
+                step='0.01'
+                inputMode='decimal'
+                aria-label={`${ar ? 'مبلغ' : 'Amount for'} ${item.label || title} (${item.currency})`}
+                value={draft}
+                onChange={event => setDraft(event.target.value)}
+                onBlur={update}
+                onKeyDown={event => {
+                  if (event.key === 'Enter') event.currentTarget.blur()
+                }}
+              />
+            </div>
+          </div>
+        </div>
+        <button
+          className='basket-remove'
+          onClick={() => dispatch(removeItemByIndex(index))}
+          aria-label={`${ar ? 'حذف' : 'Remove'} ${item.label || title}`}
+        >
+          <FiTrash2 />
+        </button>
+      </div>
+      {error && (
+        <p className='basket-error' role='alert'>
+          {error}
+        </p>
+      )}
+      {currency === 'AUD' && item.currency === 'USD' && (
+        <p className='basket-estimate'>
+          <bdi>
+            ≈{' '}
+            {fromUsd(item.amount).toLocaleString(ar ? 'ar' : 'en', {
+              maximumFractionDigits: 2
+            })}{' '}
+            AUD
+          </bdi>{' '}
+          {ar ? 'تقدير' : 'estimated'}
+        </p>
+      )}
+    </article>
+  )
 }
 
-export default function CartSidebar({ isArabic }: CartSidebarProps) {
-  const { isCartOpen: isOpen, setIsCartOpen: setIsOpen } = useCartContext()
-  const cartItems = useAppSelector(state => state.cart.items)
+export default function CartSidebar({ isArabic: ar }: { isArabic: boolean }) {
+  const { isCartOpen, setIsCartOpen } = useCartContext()
+  const items = useAppSelector(state => state.cart.items)
   const dispatch = useAppDispatch()
   const router = useRouter()
-
-  const totalAmount = cartItems.reduce((sum, item) => sum + item.amount, 0)
-  const itemCount = cartItems.length
-
-  // Prevent body scroll when sidebar is open
+  const { currency, fromUsd } = useCurrency()
+  const [confirmClear, setConfirmClear] = useState(false)
+  const totals = items.reduce<Record<string, number>>((result, item) => {
+    result[item.currency] = (result[item.currency] || 0) + item.amount
+    return result
+  }, {})
+  const supportsCheckout = items.every(item => item.currency === 'USD')
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
-    }
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [isOpen])
-
-  const handleRemoveItem = (index: number) => {
-    dispatch(removeItemByIndex(index))
-    toast.success(isArabic ? 'تم حذف العنصر' : 'Item removed from cart', {
-      duration: 2000
-    })
-  }
-
-  const handleUpdateAmount = (projectId: string, newAmount: number) => {
-    if (newAmount > 0) {
-      dispatch(updateItemAmount({ projectId, amount: newAmount }))
-    }
-  }
-
-  const handleClearCart = () => {
-    if (
-      confirm(
-        isArabic
-          ? 'هل أنت متأكد من حذف جميع العناصر؟'
-          : 'Are you sure you want to clear the cart?'
-      )
-    ) {
-      dispatch(clearCart())
-      toast.success(isArabic ? 'تم مسح السلة' : 'Cart cleared', {
-        duration: 2000
-      })
-    }
-  }
-
+    if (!isCartOpen || !items.length) setConfirmClear(false)
+  }, [isCartOpen, items.length])
   return (
-    <>
-      {/* Cart Toggle Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className='relative flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-all hover:bg-gray-100 hover:text-primary-300 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-primary-400'
-        aria-label={isArabic ? 'سلة التسوق' : 'Shopping Cart'}
-      >
-        <FiShoppingCart className='h-5 w-5' />
-        {itemCount > 0 && (
-          <span className='absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary-300 text-xs font-bold text-white shadow-sm'>
-            {itemCount > 9 ? '9+' : itemCount}
-          </span>
-        )}
-      </button>
-
-      {/* Sidebar */}
-      {isOpen && (
-        <div
-          className={cn(
-            'fixed right-0 top-0 z-[9999] h-full w-full max-w-md transform bg-white shadow-2xl transition-all duration-300 ease-out dark:bg-gray-900 lg:w-96'
-          )}
-          onClick={e => e.stopPropagation()}
+    <Dialog.Root open={isCartOpen} onOpenChange={setIsCartOpen}>
+      <Dialog.Trigger asChild>
+        <button
+          className='basket-trigger'
+          aria-label={ar ? 'سلة التبرع' : 'Donation basket'}
         >
-          <div className='relative flex h-full flex-col bg-white dark:bg-gray-900'>
-            {/* Header */}
-            <div className='from-primary-50 flex items-center justify-between border-b border-gray-200 bg-gradient-to-r to-white px-4 py-3 dark:border-gray-800 dark:from-gray-900 dark:to-gray-900 lg:px-6 lg:py-5'>
-              <div className='flex items-center gap-2 lg:gap-3'>
-                <div className='flex h-8 w-8 items-center justify-center rounded-full bg-primary-300/10 lg:h-10 lg:w-10'>
-                  <FiShoppingCart className='h-4 w-4 text-primary-300 lg:h-5 lg:w-5' />
+          <FiShoppingBag aria-hidden='true' />
+          {items.length > 0 && (
+            <span>{items.length > 9 ? '9+' : items.length}</span>
+          )}
+        </button>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className='basket-overlay' />
+        <Dialog.Content className='basket-drawer' dir={ar ? 'rtl' : 'ltr'}>
+          <header className='basket-header'>
+            <div className='basket-heading-icon'>
+              <FiShoppingBag />
+            </div>
+            <div>
+              <Dialog.Title>
+                {ar ? 'سلة تبرعاتك' : 'Your donation basket'}
+              </Dialog.Title>
+              <Dialog.Description>
+                {ar
+                  ? `${items.length} تبرعات · معاً نصنع الفرق`
+                  : `${items.length} donation${items.length === 1 ? '' : 's'} · Every contribution matters`}
+              </Dialog.Description>
+            </div>
+            <Dialog.Close
+              className='basket-close'
+              aria-label={ar ? 'إغلاق السلة' : 'Close basket'}
+            >
+              <FiX />
+            </Dialog.Close>
+          </header>
+          <div className='basket-scroll'>
+            {items.length ? (
+              <>
+                <p className='basket-intro'>
+                  {ar
+                    ? 'راجع تبرعاتك وعدّل المبالغ قبل المتابعة.'
+                    : 'Review your donations and adjust any amount before continuing.'}
+                </p>
+                <div className='basket-cards'>
+                  {items.map((item, index) => (
+                    <BasketCard
+                      key={`${item.projectId}-${item.label || 'base'}-${index}`}
+                      item={item}
+                      index={index}
+                      ar={ar}
+                      close={() => setIsCartOpen(false)}
+                    />
+                  ))}
                 </div>
+                <div className='basket-clear-row'>
+                  {confirmClear ? (
+                    <>
+                      <span>
+                        {ar ? 'حذف جميع التبرعات؟' : 'Remove all donations?'}
+                      </span>
+                      <button
+                        onClick={() => {
+                          dispatch(clearCart())
+                          setConfirmClear(false)
+                        }}
+                      >
+                        {ar ? 'حذف الكل' : 'Remove all'}
+                      </button>
+                      <button onClick={() => setConfirmClear(false)}>
+                        {ar ? 'إلغاء' : 'Cancel'}
+                      </button>
+                    </>
+                  ) : (
+                    <button onClick={() => setConfirmClear(true)}>
+                      <FiTrash2 />
+                      {ar ? 'إفراغ السلة' : 'Clear basket'}
+                    </button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className='basket-empty'>
                 <div>
-                  <h2 className='text-lg font-bold text-gray-900 dark:text-white lg:text-xl'>
-                    {isArabic ? 'سلة التبرع' : 'Donation Cart'}
-                  </h2>
-                  {itemCount > 0 && (
-                    <p className='text-xs text-gray-500 dark:text-gray-400'>
-                      {isArabic
-                        ? `${itemCount} ${itemCount === 1 ? 'عنصر' : 'عناصر'}`
-                        : `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
+                  <FiHeart />
+                </div>
+                <h3>
+                  {ar ? 'ابدأ أثراً طيباً' : 'Start something meaningful'}
+                </h3>
+                <p>
+                  {ar
+                    ? 'اختر مشروعاً وأضف تبرعك هنا. كل مساهمة تصنع فرقاً.'
+                    : 'Choose a project and add your donation here. Every contribution makes a difference.'}
+                </p>
+                <Link
+                  href='/projects'
+                  className='site-pill yellow'
+                  onClick={() => setIsCartOpen(false)}
+                >
+                  {ar ? 'استكشف المشاريع' : 'Explore projects'} <FiArrowRight />
+                </Link>
+              </div>
+            )}
+          </div>
+          {items.length > 0 && (
+            <footer className='basket-summary'>
+              <div className='basket-total'>
+                <span>{ar ? 'المجموع' : 'Total donation'}</span>
+                <div>
+                  {Object.entries(totals).map(([code, value]) => (
+                    <strong key={code}>
+                      <bdi>
+                        {value.toLocaleString(ar ? 'ar' : 'en', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2
+                        })}{' '}
+                        <small>{code}</small>
+                      </bdi>
+                    </strong>
+                  ))}
+                  {currency === 'AUD' && supportsCheckout && (
+                    <p>
+                      <bdi>
+                        ≈{' '}
+                        {fromUsd(totals.USD || 0).toLocaleString(
+                          ar ? 'ar' : 'en',
+                          { maximumFractionDigits: 2 }
+                        )}{' '}
+                        AUD
+                      </bdi>
                     </p>
                   )}
                 </div>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className='rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-gray-100 lg:p-2'
-                aria-label={isArabic ? 'إغلاق' : 'Close'}
-              >
-                <FiX className='h-5 w-5' />
-              </button>
-            </div>
-
-            {/* Cart Items */}
-            <div className='scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-700 flex-1 overflow-y-auto px-3 py-4 lg:px-4 lg:py-6'>
-              {cartItems.length === 0 ? (
-                <div className='flex flex-col items-center justify-center py-12 text-center lg:py-16'>
-                  <div className='mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 lg:mb-6 lg:h-20 lg:w-20'>
-                    <FiShoppingCart className='h-8 w-8 text-gray-400 lg:h-10 lg:w-10' />
-                  </div>
-                  <h3 className='mb-2 text-base font-semibold text-gray-900 dark:text-white lg:text-lg'>
-                    {isArabic ? 'السلة فارغة' : 'Your cart is empty'}
-                  </h3>
-                  <p className='text-xs text-gray-500 dark:text-gray-400 lg:text-sm'>
-                    {isArabic
-                      ? 'ابدأ بإضافة تبرعات إلى السلة'
-                      : 'Start adding donations to your cart'}
-                  </p>
-                </div>
-              ) : (
-                <div className='space-y-2 lg:space-y-3'>
-                  {cartItems.map((item, index) => (
-                    <div
-                      key={`${item.projectId}-${index}`}
-                      className='group relative flex gap-3 overflow-hidden rounded-lg border border-gray-200 bg-white transition-all hover:border-primary-300/50 hover:shadow-md dark:border-gray-800 dark:bg-gray-800 dark:hover:border-primary-300/30 lg:gap-4 lg:rounded-xl'
-                    >
-                      {/* Project Image - Left Side */}
-                      <Link
-                        href={{
-                          pathname: '/projects/[slug]',
-                          params: { slug: item.projectSlug }
-                        }}
-                        onClick={() => setIsOpen(false)}
-                        className='relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg lg:h-24 lg:w-24'
-                      >
-                        <Image
-                          src={item.projectImageUrl}
-                          alt={item.projectTitle}
-                          fill
-                          className='object-cover transition-transform duration-300 group-hover:scale-105'
-                        />
-                      </Link>
-
-                      {/* Content - Right Side */}
-                      <div className='flex flex-1 flex-col justify-between py-2 pr-2 lg:py-3'>
-                        <div className='flex items-start justify-between gap-2'>
-                          <div className='min-w-0 flex-1'>
-                            <Link
-                              href={{
-                                pathname: '/projects/[slug]',
-                                params: { slug: item.projectSlug }
-                              }}
-                              onClick={() => setIsOpen(false)}
-                            >
-                              <h3 className='line-clamp-2 text-sm font-semibold text-gray-900 transition-colors hover:text-primary-300 dark:text-white lg:text-base'>
-                                {item.projectTitle}
-                              </h3>
-                            </Link>
-                            {item.label && (
-                              <p className='mt-0.5 text-xs text-gray-500 dark:text-gray-400'>
-                                {item.label}
-                              </p>
-                            )}
-                          </div>
-                          <button
-                            onClick={() => handleRemoveItem(index)}
-                            className='flex-shrink-0 rounded-lg p-1 text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 lg:p-1.5'
-                            aria-label={isArabic ? 'حذف' : 'Remove'}
-                          >
-                            <FiTrash2 className='h-3.5 w-3.5 lg:h-4 lg:w-4' />
-                          </button>
-                        </div>
-
-                        {/* Amount Controls */}
-                        <div className='mt-2 flex items-center justify-between'>
-                          <div className='flex items-center gap-1.5 lg:gap-2'>
-                            <button
-                              onClick={() =>
-                                handleUpdateAmount(
-                                  item.projectId,
-                                  item.amount - 50
-                                )
-                              }
-                              disabled={item.amount <= 50}
-                              className='hover:bg-primary-50 dark:hover:bg-primary-900/20 flex h-6 w-6 items-center justify-center rounded-md border border-gray-300 text-gray-600 transition-colors hover:border-primary-300 hover:text-primary-300 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:text-gray-400 dark:hover:border-primary-400 lg:h-7 lg:w-7'
-                              aria-label={isArabic ? 'تقليل' : 'Decrease'}
-                            >
-                              <FiMinus className='h-2.5 w-2.5 lg:h-3 lg:w-3' />
-                            </button>
-                            <span className='text-sm font-bold text-primary-300 lg:text-base'>
-                              ${item.amount}
-                            </span>
-                            <button
-                              onClick={() =>
-                                handleUpdateAmount(
-                                  item.projectId,
-                                  item.amount + 50
-                                )
-                              }
-                              className='hover:bg-primary-50 dark:hover:bg-primary-900/20 flex h-6 w-6 items-center justify-center rounded-md border border-gray-300 text-gray-600 transition-colors hover:border-primary-300 hover:text-primary-300 dark:border-gray-700 dark:text-gray-400 dark:hover:border-primary-400 lg:h-7 lg:w-7'
-                              aria-label={isArabic ? 'زيادة' : 'Increase'}
-                            >
-                              <FiPlus className='h-2.5 w-2.5 lg:h-3 lg:w-3' />
-                            </button>
-                          </div>
-                          <span className='text-xs font-medium text-gray-500 dark:text-gray-400'>
-                            {item.currency}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <p className='basket-payment-note'>
+                {ar
+                  ? 'تحويل يدوي عبر Wise بالدولار الأمريكي. لا توجد خصومات متكررة تلقائية.'
+                  : 'Manual Wise transfer in USD. No automatic recurring charges.'}
+              </p>
+              {!supportsCheckout && (
+                <p className='basket-error'>
+                  {ar
+                    ? 'يرجى إعادة إضافة التبرعات القديمة بالعملة الحالية قبل الدفع.'
+                    : 'Please remove and re-add older non-USD donations before checkout.'}
+                </p>
               )}
-            </div>
-
-            {/* Footer */}
-            {cartItems.length > 0 && (
-              <div className='border-t border-gray-200 bg-gray-50 px-4 py-4 dark:border-gray-800 dark:bg-gray-900 lg:px-6 lg:py-5'>
-                <div className='mb-3 flex items-center justify-between rounded-lg bg-white p-3 dark:bg-gray-800 lg:mb-5 lg:p-4'>
-                  <span className='text-base font-semibold text-gray-900 dark:text-white lg:text-lg'>
-                    {isArabic ? 'المجموع' : 'Total Amount'}
-                  </span>
-                  <div className='text-right'>
-                    <span className='text-xl font-bold text-primary-300 lg:text-2xl'>
-                      ${totalAmount}
-                    </span>
-                    <span className='ml-1 text-xs text-gray-500 dark:text-gray-400 lg:text-sm'>
-                      USD
-                    </span>
-                  </div>
-                </div>
-                <div className='space-y-2 lg:space-y-3'>
-                  <Button
-                    variant='primary'
-                    size='large'
-                    className='w-full text-sm font-semibold lg:text-base'
-                    onClick={() => {
-                      setIsOpen(false)
-                      router.push('/checkout')
-                    }}
-                  >
-                    {isArabic ? 'المتابعة للدفع' : 'Proceed to Checkout'}
-                  </Button>
-                  <button
-                    onClick={handleClearCart}
-                    className='w-full text-xs font-medium text-gray-600 transition-colors hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 lg:text-sm'
-                  >
-                    {isArabic ? 'مسح جميع العناصر' : 'Clear All Items'}
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </>
+              <Button
+                variant='yellow'
+                disabled={!supportsCheckout}
+                onClick={() => {
+                  setIsCartOpen(false)
+                  router.push('/checkout')
+                }}
+              >
+                {ar ? 'متابعة التبرع' : 'Continue to checkout'} <FiArrowRight />
+              </Button>
+              <Dialog.Close className='basket-continue'>
+                {ar ? 'متابعة استكشاف المشاريع' : 'Continue exploring projects'}
+              </Dialog.Close>
+            </footer>
+          )}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

@@ -23,7 +23,7 @@ const config = {
       },
       colors: {
         transparent: 'transparent',
-        mainYellow: '#FFD600',
+        mainYellow: '#FFD602',
         secondaryBg: '#F2F2F7',
         white: '#ffffff',
         black: '#000000',
@@ -31,11 +31,11 @@ const config = {
         primary: {
           100: '#F1F5FF',
           200: '#D0DEFF',
-          300: '#244180',
-          400: '#16274D',
-          500: '#0B1426',
+          300: '#0909B7',
+          400: '#080895',
+          500: '#16164A',
           600: '#04070D',
-          DEFAULT: '#244180'
+          DEFAULT: '#16164A'
         },
         // Legacy colors for backward compatibility
         background: 'var(--background)',

@@ -6,7 +6,7 @@
   :root {
     --primary: #333366;
     --secondary: #097fa5;
-    --background: #ededed;
+    --background: #ffffff;
     --background-secondary: #c8dde3;
     --button: #097fa5;
     --button-text: #fff;
@@ -151,7 +151,7 @@
 
 @layer base {
   *:lang(ar) {
-    font-family: var(--font-avenir), 'Avenir', sans-serif !important;
+    font-family: var(--font-cairo), sans-serif;
   }
   body {
     @apply bg-background text-primary;

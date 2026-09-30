@@ -1,10 +1,6 @@
-/**
- * Site-wide maintenance gate.
- *
- * Turn it on with `MAINTENANCE_MODE=true`. Every public request is then
- * rewritten to the branded maintenance page. Set `MAINTENANCE_BYPASS_TOKEN`
- * to keep a way in for yourself: visiting any page with `?preview=<token>`
- * drops a cookie that unlocks the real site for that browser.
+/** Enable the gate with MAINTENANCE_MODE=true and set the server-only
+ * MAINTENANCE_PASSWORD for preview access. A signed, HttpOnly cookie grants
+ * access for seven days. Existing preview links remain supported.
  */
 
 export const MAINTENANCE_BYPASS_COOKIE = 'khittat_maintenance_bypass'
