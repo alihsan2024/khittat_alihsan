@@ -24,18 +24,18 @@ const config = {
       colors: {
         transparent: 'transparent',
         mainYellow: '#FFD602',
-        secondaryBg: '#F2F2F7',
+        secondaryBg: '#F4F7FC',
         white: '#ffffff',
         black: '#000000',
-        blue: '#2980F5',
+        blue: '#246BE1',
         primary: {
           100: '#F1F5FF',
           200: '#D0DEFF',
-          300: '#0909B7',
-          400: '#080895',
-          500: '#16164A',
+          300: '#1F3C88',
+          400: '#17306E',
+          500: '#010D26',
           600: '#04070D',
-          DEFAULT: '#16164A'
+          DEFAULT: '#010D26'
         },
         // Legacy colors for backward compatibility
         background: 'var(--background)',
@@ -52,7 +52,7 @@ const config = {
       },
 
       fontFamily: {
-        sans: ['var(--font-avenir)', 'Avenir', 'sans-serif']
+        sans: ['var(--font-albert)', 'Albert Sans', 'system-ui', 'sans-serif']
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',

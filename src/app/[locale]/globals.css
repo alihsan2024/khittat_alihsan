@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    --primary: #333366;
-    --secondary: #097fa5;
+    --primary: #010d26;
+    --secondary: #1f3c88;
     --background: #ffffff;
-    --background-secondary: #c8dde3;
-    --button: #097fa5;
+    --background-secondary: #eaf0fa;
+    --button: #1f3c88;
     --button-text: #fff;
-    --text-secondary: #3c3c3c;
-    --dropdown: #e0f4ff;
-    --dropdown-hover: #b3e5ff;
-    --button-secondary: #e7e7e7;
-    --selected: #9ec6ff;
-    --logo-shadow: #053949;
-    --logo-body: #00d8fe;
-    --span-bg: linear-gradient(to right, #4e4e9e, #097fa5, #3e87ed);
+    --text-secondary: #4d5667;
+    --dropdown: #f4f7fc;
+    --dropdown-hover: #dce3ee;
+    --button-secondary: #eaf0fa;
+    --selected: #cfdef5;
+    --logo-shadow: #010d26;
+    --logo-body: #1f3c88;
+    --span-bg: linear-gradient(to right, #1f3c88, #246be1, #ffd602);
   }
   .dark {
-    --primary: #d6deff;
-    --secondary: #0ba6d1;
-    --background: #121212;
-    --background-secondary: #1b1b1b;
-    --button: #097fa5;
+    --primary: #d0deff;
+    --secondary: #246be1;
+    --background: #071527;
+    --background-secondary: #0b1c38;
+    --button: #1f3c88;
     --button-text: #fff;
-    --text-secondary: #bbbbbb;
-    --dropdown: #2d2d2d;
-    --dropdown-hover: #454545;
-    --button-secondary: #1d1d1d;
-    --selected: #324e70;
-    --logo-shadow: #0a2e36;
-    --logo-body: #097fa5;
-    --span-bg: linear-gradient(to right, #8c00ff, #0fb4e1, #a1d930, #ae0000);
+    --text-secondary: #b6c4df;
+    --dropdown: #0b1c38;
+    --dropdown-hover: #16305c;
+    --button-secondary: #122744;
+    --selected: #16305c;
+    --logo-shadow: #010d26;
+    --logo-body: #246be1;
+    --span-bg: linear-gradient(to right, #1f3c88, #246be1, #ffd602);
   }
   .sunset {
     --primary: #ff6b6b;
@@ -161,17 +161,4 @@
 /* Toast Styles */
 [data-sonner-toaster] {
   z-index: 9999;
-}
-
-/* Maintenance page: indeterminate progress sweep */
-@keyframes maintenance-sweep {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(320%);
-  }
-}
-.animate-maintenance-sweep {
-  animation: maintenance-sweep 2.2s ease-in-out infinite;
 }

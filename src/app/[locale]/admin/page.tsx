@@ -7,19 +7,47 @@ import Button from '../components/Button'
 import type { Project } from '@/lib/types/project'
 import { getAllProjectsForAdmin } from '@/lib/queries/projects'
 
-function useAuthGuard() {
+/**
+ * Client-side gate. This is a usability guard, NOT the security boundary:
+ * the real enforcement is Supabase row-level security, which rejects writes
+ * from anonymous callers. It returns 'checking' until a session is confirmed
+ * so the dashboard never paints before we know the visitor is signed in.
+ */
+function useAuthGuard(): 'checking' | 'authed' {
   const router = useRouter()
+  const [status, setStatus] = useState<'checking' | 'authed'>('checking')
+
   useEffect(() => {
+    let cancelled = false
+
     supabase.auth.getSession().then(({ data }) => {
-      if (!data.session) {
-        router.replace('/admin/login')
-      }
+      if (cancelled) return
+      if (!data.session) router.replace('/admin/login')
+      else setStatus('authed')
     })
+
+    // Sign-out in another tab, or an expired refresh token, drops us out too.
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        if (cancelled) return
+        if (!session) {
+          setStatus('checking')
+          router.replace('/admin/login')
+        }
+      }
+    )
+
+    return () => {
+      cancelled = true
+      listener.subscription.unsubscribe()
+    }
   }, [router])
+
+  return status
 }
 
 export default function AdminDashboardPage() {
-  useAuthGuard()
+  const authStatus = useAuthGuard()
   const router = useRouter()
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
@@ -34,13 +62,23 @@ export default function AdminDashboardPage() {
     }
   }
 
+  // Don't query until the session is confirmed, so an unauthenticated visitor
+  // never triggers a fetch or sees dashboard chrome.
   useEffect(() => {
-    refresh()
-  }, [])
+    if (authStatus === 'authed') refresh()
+  }, [authStatus])
 
   const logout = async () => {
     await supabase.auth.signOut()
     router.push('/admin/login')
+  }
+
+  if (authStatus !== 'authed') {
+    return (
+      <div className='flex min-h-[40vh] items-center justify-center'>
+        <p className='text-sm text-gray-500'>Checking your session…</p>
+      </div>
+    )
   }
 
   return (

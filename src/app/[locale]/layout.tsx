@@ -5,10 +5,8 @@ import { Toaster } from '@/components/ui/toaster'
 import type { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
-import { headers } from 'next/headers'
 import localFont from 'next/font/local'
 import NextTopLoader from 'nextjs-toploader'
-import { MAINTENANCE_HEADER } from '@/src/maintenance'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import './globals.css'
@@ -18,14 +16,17 @@ import './project-page.css'
 import './info-pages.css'
 import { CurrencyProvider } from './components/CurrencyContext'
 
-const inter = localFont({
+// Albert Sans (SIL OFL 1.1) - the typeface used on alihsan.org.au.
+// Single variable file covers the whole 100-900 range.
+const albertSans = localFont({
   src: [
-    { path: '../../../public/fonts/Inter-400.ttf', weight: '400' },
-    { path: '../../../public/fonts/Inter-500.ttf', weight: '500' },
-    { path: '../../../public/fonts/Inter-600.ttf', weight: '600' },
-    { path: '../../../public/fonts/Inter-700.ttf', weight: '700' }
+    {
+      path: '../../../public/fonts/AlbertSans-Variable.ttf',
+      weight: '100 900',
+      style: 'normal'
+    }
   ],
-  variable: '--font-inter',
+  variable: '--font-albert',
   display: 'swap'
 })
 const cairo = localFont({
@@ -39,32 +40,6 @@ const cairo = localFont({
   display: 'swap'
 })
 
-const avenir = localFont({
-  src: [
-    {
-      path: '../../../public/fonts/Avenir Regular.ttf',
-      weight: '400',
-      style: 'normal'
-    },
-    {
-      path: '../../../public/fonts/Avenir Medium.ttf',
-      weight: '500',
-      style: 'normal'
-    },
-    {
-      path: '../../../public/fonts/Avenir Heavy.ttf',
-      weight: '700',
-      style: 'normal'
-    },
-    {
-      path: '../../../public/fonts/Avenir Black.ttf',
-      weight: '900',
-      style: 'normal'
-    }
-  ],
-  variable: '--font-avenir',
-  display: 'swap'
-})
 export const metadata: Metadata = {
   title: {
     template: '%s | Khittat Al Ihsan Charitable Organization',
@@ -126,14 +101,11 @@ export default async function RootLayout({
 }) {
   const { locale } = await params
   const messages = await getMessages()
-  // Set by the middleware when the maintenance gate is on: the page is served
-  // on its own, without the site chrome.
-  const isMaintenance = (await headers()).get(MAINTENANCE_HEADER) === '1'
   return (
     <html
       lang={locale}
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
-      className={`${avenir.variable} ${inter.variable} ${cairo.variable} scroll-smooth`}
+      className={`${albertSans.variable} ${cairo.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <body className='flex min-h-screen flex-col'>
@@ -155,22 +127,18 @@ export default async function RootLayout({
                     crawl={true}
                     easing='ease'
                     speed={200}
-                    shadow='0 0 10px #2299DD,0 0 5px #2299DD'
-                    color='var(--primary)'
+                    shadow='0 0 10px #1F3C88,0 0 5px #1F3C88'
+                    color='#1F3C88'
                     showSpinner={false}
                   />
-                  {!isMaintenance && <Header locale={locale} />}
+                  <Header locale={locale} />
                   <main
                     id='main-content'
-                    className={
-                      isMaintenance
-                        ? 'w-full flex-1'
-                        : 'site-main w-full flex-1'
-                    }
+                    className='site-main w-full flex-1'
                   >
                     {children}
                   </main>
-                  {!isMaintenance && <Footer />}
+                  <Footer />
                   <Toaster />
                 </CurrencyProvider>
               </NextIntlClientProvider>
