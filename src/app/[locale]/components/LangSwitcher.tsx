@@ -28,7 +28,9 @@ export default function LangSwitcher({ locale }: { locale?: string }) {
   const href =
     pathname === '/projects/[slug]'
       ? { pathname, params: { slug: params.slug ?? '' }, query, hash }
-      : { pathname, query, hash }
+      : pathname === '/policies/[slug]'
+        ? { pathname, params: { slug: params.slug ?? '' }, query, hash }
+        : { pathname, query, hash }
 
   return (
     <nav

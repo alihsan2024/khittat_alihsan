@@ -50,8 +50,34 @@ export function Footer() {
         { name: c.readStory, href: `/${locale}/about` },
         { name: c.approach, href: `/${locale}/#approach` },
         { name: c.impact, href: `/${locale}/#reports` },
+        {
+          name: locale === 'ar' ? 'سياساتنا' : 'Our policies',
+          href: `/${locale}/policies`
+        },
         { name: c.contact, href: `/${locale}/contact` }
       ]
+    }
+  ]
+  const legalLinks = [
+    {
+      name: locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy',
+      href: `/${locale}/policies/privacy-policy`
+    },
+    {
+      name: locale === 'ar' ? 'الشروط والأحكام' : 'Terms & Conditions',
+      href: `/${locale}/policies/terms-and-conditions`
+    },
+    {
+      name: locale === 'ar' ? 'سياسة ردّ التبرعات' : 'Refund Policy',
+      href: `/${locale}/policies/refund-policy`
+    },
+    {
+      name: locale === 'ar' ? 'حماية الطفل' : 'Child Protection',
+      href: `/${locale}/policies/child-protection`
+    },
+    {
+      name: locale === 'ar' ? 'الشكاوى' : 'Complaints',
+      href: `/${locale}/policies/complaints-whistleblower`
     }
   ]
   return (
@@ -117,6 +143,16 @@ export function Footer() {
           <span>Wise</span>
           <p>{c.transferNote}</p>
         </div>
+        <nav
+          className='footer-policies'
+          aria-label={locale === 'ar' ? 'السياسات' : 'Policies'}
+        >
+          {legalLinks.map(link => (
+            <Link key={link.href} href={link.href}>
+              {link.name}
+            </Link>
+          ))}
+        </nav>
         <div className='footer-legal'>
           <p>
             © {new Date().getFullYear()}{' '}

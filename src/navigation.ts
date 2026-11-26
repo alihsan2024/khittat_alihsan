@@ -16,6 +16,8 @@ export const pathnames = {
   '/contact': '/contact',
   '/partner-with-us': '/partner-with-us',
   '/faq': '/faq',
+  '/policies': '/policies',
+  '/policies/[slug]': '/policies/[slug]',
   '/admin': '/admin',
   '/admin/login': '/admin/login',
   '/checkout': '/checkout',
