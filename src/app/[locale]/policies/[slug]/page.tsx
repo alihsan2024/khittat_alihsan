@@ -97,7 +97,13 @@ export default async function PolicyPage({
 
         <p className='eyebrow'>{ar ? policy.eyebrow.ar : policy.eyebrow.en}</p>
         <h1>{ar ? policy.title.ar : policy.title.en}</h1>
-        <p className='policy-reviewed'>{c.lastReviewed}</p>
+        <p className='policy-reviewed'>
+          {policy.reviewed
+            ? ar
+              ? policy.reviewed.ar
+              : policy.reviewed.en
+            : c.lastReviewed}
+        </p>
 
         <div className='policy-body'>
           {policy.intro.map((block, i) => (

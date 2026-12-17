@@ -68,7 +68,14 @@ export function Footer() {
       href: `/${locale}/policies/terms-and-conditions`
     },
     {
-      name: locale === 'ar' ? 'سياسة ردّ التبرعات' : 'Refund Policy',
+      name: locale === 'ar' ? 'الشحن والتسليم' : 'Shipping & Delivery',
+      href: `/${locale}/policies/shipping-and-delivery-policy`
+    },
+    {
+      name:
+        locale === 'ar'
+          ? 'ردّ الأموال والإلغاء والاستبدال'
+          : 'Refunds, Cancellation & Exchange',
       href: `/${locale}/policies/refund-policy`
     },
     {

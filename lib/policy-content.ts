@@ -26,6 +26,8 @@ export type Policy = {
   title: L
   /** One-line description used on the hub cards and in page metadata. */
   summary: L
+  /** Overrides the shared "last reviewed" line when a policy changes on its own. */
+  reviewed?: L
   /** Lead paragraphs shown above the first section. */
   intro: PolicyBlock[]
   sections: PolicySection[]
@@ -73,7 +75,433 @@ const emergencyNote: PolicyBlock = {
   ar: 'إذا كان أي شخص في خطر مباشر في لبنان، فاتصل بقوى الأمن الداخلي على الرقم ١١٢، أو بالدفاع المدني على الرقم ١٢٥، أو بالصليب الأحمر اللبناني على الرقم ١٤٠، قبل الإبلاغ إلينا أو بالتوازي معه.'
 }
 
+/** Terms, privacy, delivery and refund policies are issued together as one set. */
+const websitePoliciesUpdated: L = {
+  en: 'Updated December 2026',
+  ar: 'تحديث كانون الأول ٢٠٢٦'
+}
+
 export const policies: Policy[] = [
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'terms-and-conditions',
+    eyebrow: { en: 'LEGAL INFORMATION', ar: 'معلومات قانونية' },
+    title: { en: 'Terms and Conditions', ar: 'الشروط والأحكام' },
+    summary: {
+      en: 'The terms that govern use of this website and the donations and sponsorships made through it.',
+      ar: 'الشروط التي تحكم استخدام هذا الموقع والتبرعات والكفالات المقدّمة عبره.'
+    },
+    reviewed: websitePoliciesUpdated,
+    intro: [],
+    sections: [
+      {
+        heading: { en: 'Overview', ar: 'نظرة عامة' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Khittat Al Ihsan (“we”, “us”, “our”) operates this website to facilitate charitable donations and sponsorship payments and provide information about humanitarian activities. No physical goods are sold through this website. These Terms and the accompanying policies govern website use and donations. By using the website or making a donation, you agree to the applicable Terms.',
+            ar: 'تدير جمعية خطط الإحسان («نحن» وما يتصل بها من ضمائر المتكلم) هذا الموقع الإلكتروني لتيسير التبرعات الخيرية ودفعات الكفالة وتقديم المعلومات عن الأنشطة الإنسانية. ولا تُباع أي سلع مادية عبر هذا الموقع. وتحكم هذه الشروط والسياسات المرافقة لها استخدام الموقع والتبرعات. وباستخدامك الموقع أو تقديمك تبرعاً، فإنك توافق على الشروط المطبّقة.'
+          },
+          {
+            type: 'p',
+            en: 'Before submitting a payment, donors should read the applicable programme description and all four policies. These policies apply to both one-time and recurring online donations. They do not create a contract for the purchase of goods or confer ownership of charitable assets on a donor.',
+            ar: 'قبل إرسال أي دفعة، ينبغي للمتبرعين قراءة وصف البرنامج المعني والسياسات الأربع جميعها. وتنطبق هذه السياسات على التبرعات الإلكترونية لمرة واحدة والمتكررة على حد سواء. وهي لا تُنشئ عقداً لشراء سلع ولا تمنح المتبرع ملكية في الأصول الخيرية.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 1 – Access and account',
+          ar: 'القسم ١ – الدخول والحساب'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Users making payments must have legal capacity and authority to use their chosen payment method. Information supplied must be accurate and current. Where accounts are available, users must safeguard credentials, notify us of suspected unauthorized access and not transfer their accounts to others.',
+            ar: 'يجب أن يتمتع المستخدمون الذين يجرون دفعات بالأهلية القانونية وبصلاحية استخدام وسيلة الدفع التي يختارونها. ويجب أن تكون المعلومات المقدّمة دقيقة ومحدّثة. وحيثما تتوفر حسابات، يجب على المستخدمين الحفاظ على سرّية بيانات الدخول، وإبلاغنا بأي اشتباه في دخول غير مصرّح به، وعدم نقل حساباتهم إلى آخرين.'
+          },
+          {
+            type: 'p',
+            en: 'Users must not impersonate another person or submit payment information without permission. If an account or payment confirmation appears to have been compromised, contact the organisation and, where relevant, the card issuer promptly. Access to an account does not itself establish that a payment has been successfully completed.',
+            ar: 'يجب ألا ينتحل المستخدمون شخصية أي شخص آخر أو يقدّموا معلومات دفع من دون إذن. وإذا بدا أن حساباً أو تأكيد دفع قد تعرّض للاختراق، فيُرجى التواصل فوراً مع الجمعية، ومع الجهة المصدرة للبطاقة عند الاقتضاء. ولا يُثبت الدخول إلى الحساب بحد ذاته أن الدفعة قد اكتملت بنجاح.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 2 – Charitable services',
+          ar: 'القسم ٢ – الخدمات الخيرية'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Donations support charitable programmes and sponsorships. Descriptions, images and estimated project outcomes are illustrative and may change due to beneficiary needs, availability or operational conditions. We aim to implement donations for their stated purpose; any necessary alternative allocation will be handled consistently with donor restrictions and applicable law.',
+            ar: 'تدعم التبرعات البرامج الخيرية والكفالات. والأوصاف والصور والنتائج المقدّرة للمشاريع هي لأغراض توضيحية وقد تتغير تبعاً لاحتياجات المستفيدين أو التوافر أو الظروف التشغيلية. ونسعى إلى تنفيذ التبرعات وفق الغرض المعلن لها؛ وأي تخصيص بديل تقتضيه الضرورة سيُعالج بما يتوافق مع قيود المتبرع والقانون المعمول به.'
+          },
+          {
+            type: 'p',
+            en: 'Programme descriptions explain the intended charitable purpose rather than promising assistance to a particular individual unless expressly agreed. If a restricted project cannot proceed, the organisation will consider available alternatives consistent with the restriction and seek donor consent where required. Photographs and reports may be illustrative and are subject to safeguarding considerations.',
+            ar: 'توضّح أوصاف البرامج الغرض الخيري المقصود، ولا تشكّل وعداً بتقديم المساعدة إلى شخص بعينه ما لم يُتفق على ذلك صراحةً. وإذا تعذّر تنفيذ مشروع مقيّد، فستنظر الجمعية في البدائل المتاحة المتوافقة مع القيد وستطلب موافقة المتبرع حيث يلزم. وقد تكون الصور والتقارير توضيحية، وهي تخضع لاعتبارات الحماية والصون.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 3 – Donations and sponsorships',
+          ar: 'القسم ٣ – التبرعات والكفالات'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Review the amount, currency, programme and payment frequency before submitting a donation. Transactions are subject to successful payment authorization and confirmation. We may decline or reverse transactions where legally required or where fraud or error is suspected. Recurring monthly orphan sponsorship payments continue under the authorization given at checkout until cancelled. See the Refund, Cancellation and Exchange Policy.',
+            ar: 'راجع المبلغ والعملة والبرنامج ووتيرة الدفع قبل إرسال التبرع. وتخضع المعاملات لنجاح التفويض بالدفع وتأكيده. ويجوز لنا رفض المعاملات أو عكسها حيث يقتضي القانون ذلك أو عند الاشتباه في احتيال أو خطأ. وتستمر الدفعات الشهرية المتكررة لكفالة الأيتام بموجب التفويض الممنوح عند إتمام الدفع إلى حين إلغائها. راجع سياسة ردّ الأموال والإلغاء والاستبدال.'
+          },
+          {
+            type: 'p',
+            en: 'For a recurring sponsorship, the donor authorizes future monthly charges according to the amount, currency and frequency disclosed at checkout. A failed or declined charge does not constitute a completed donation. Donors should contact us to update payment arrangements or cancel future charges; card information must not be sent by email. A payment confirmation is evidence of the transaction, not proof that a particular project has already been completed.',
+            ar: 'في الكفالة المتكررة، يأذن المتبرع بخصم دفعات شهرية مستقبلية وفقاً للمبلغ والعملة والوتيرة المبيّنة عند إتمام الدفع. ولا يُعد الخصم الفاشل أو المرفوض تبرعاً مكتملاً. وينبغي للمتبرعين التواصل معنا لتحديث ترتيبات الدفع أو إلغاء الخصومات المستقبلية؛ ويجب عدم إرسال معلومات البطاقة عبر البريد الإلكتروني. ويُعد تأكيد الدفع دليلاً على المعاملة، لا إثباتاً على أن مشروعاً معيّناً قد أُنجز بالفعل.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 4 – Amounts and billing',
+          ar: 'القسم ٤ – المبالغ والفوترة'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Payments are accepted in USD and LBP using Visa and Mastercard. The amount and currency shown at checkout apply to the transaction. Donors must provide accurate billing information and be authorized to use the card. Issuing banks may apply their own currency conversion or fees. Cardholders should retain transaction records, confirmations and these Terms.',
+            ar: 'تُقبل الدفعات بالدولار الأمريكي (USD) والليرة اللبنانية (LBP) باستخدام بطاقات Visa وMastercard. ويسري على المعاملة المبلغ والعملة الظاهران عند إتمام الدفع. ويجب على المتبرعين تقديم معلومات فوترة دقيقة وأن يكونوا مخوّلين باستخدام البطاقة. وقد تطبّق المصارف المُصدرة أسعار تحويل العملات أو الرسوم الخاصة بها. وينبغي لحاملي البطاقات الاحتفاظ بسجلات المعاملات والتأكيدات وبهذه الشروط.'
+          },
+          {
+            type: 'p',
+            en: 'The donor should check the final amount and currency before authorizing payment. Where the card account is denominated in a different currency, the issuer determines any applicable conversion and charges. If a transaction appears pending or unsuccessful, check the confirmation and contact us before attempting another payment to reduce the risk of duplicate charges.',
+            ar: 'ينبغي للمتبرع التحقق من المبلغ النهائي والعملة قبل التفويض بالدفع. وإذا كان حساب البطاقة بعملة مختلفة، فإن الجهة المصدرة هي التي تحدد أي تحويل للعملة وأي رسوم مطبّقة. وإذا ظهرت المعاملة معلّقة أو غير ناجحة، فتحقّق من التأكيد وتواصل معنا قبل محاولة الدفع مجدداً، للحد من خطر تكرار الخصم.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 5 – Shipping and delivery',
+          ar: 'القسم ٥ – الشحن والتسليم'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Physical shipping is not applicable. Donation confirmations and charitable project implementation are described in the Donation and Project Delivery Policy.',
+            ar: 'لا ينطبق الشحن المادي. ويرد وصف تأكيدات التبرع وتنفيذ المشاريع الخيرية في سياسة تنفيذ التبرعات والمشاريع.'
+          },
+          {
+            type: 'p',
+            en: 'The delivery of charitable assistance to beneficiaries is distinct from the processing of a donor payment. No delivery address, courier service or shipment tracking is required for a donation. Project enquiries may be submitted using the contact details in these Terms.',
+            ar: 'يختلف إيصال المساعدات الخيرية إلى المستفيدين عن معالجة دفعة المتبرع. ولا يتطلب التبرع عنوان تسليم أو خدمة توصيل أو تتبّع شحنة. ويمكن تقديم الاستفسارات المتعلقة بالمشاريع باستخدام بيانات الاتصال الواردة في هذه الشروط.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 6 – Intellectual property',
+          ar: 'القسم ٦ – الملكية الفكرية'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Website text, logos, photographs, videos and other content belong to Khittat Al Ihsan or their respective rights holders. Users may access content for personal lawful purposes. Reproduction, distribution or commercial use requires permission unless permitted by law.',
+            ar: 'تعود ملكية نصوص الموقع وشعاراته وصوره ومقاطع الفيديو وسائر محتوياته إلى جمعية خطط الإحسان أو إلى أصحاب الحقوق المعنيين. ويجوز للمستخدمين الاطلاع على المحتوى لأغراض شخصية مشروعة. ويتطلب النسخ أو التوزيع أو الاستخدام التجاري الحصول على إذن ما لم يسمح القانون بذلك.'
+          },
+          {
+            type: 'p',
+            en: 'Permission to view content does not permit users to imply endorsement by the organisation, alter its logo or republish identifiable beneficiary material without appropriate authorization. Requests to reuse materials should be submitted to the organisation.',
+            ar: 'لا يتيح الإذن بالاطلاع على المحتوى للمستخدمين الإيحاء بتأييد الجمعية لهم، أو تعديل شعارها، أو إعادة نشر مواد تتيح التعرّف على المستفيدين من دون تفويض مناسب. وينبغي تقديم طلبات إعادة استخدام المواد إلى الجمعية.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 7 – Optional tools',
+          ar: 'القسم ٧ – الأدوات الاختيارية'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Third-party tools may be provided for convenience, subject to their own terms. We do not control their availability or performance and disclaim responsibility to the extent permitted by law.',
+            ar: 'قد تُتاح أدوات تابعة لأطراف ثالثة من باب التيسير، وهي تخضع لشروطها الخاصة. ونحن لا نتحكم في توافرها أو أدائها، ونُخلي مسؤوليتنا عنها في الحدود التي يسمح بها القانون.'
+          },
+          {
+            type: 'p',
+            en: 'Any external payment or technical interface may have separate operating conditions. Users should review those conditions before providing information. Problems affecting a donation may be reported to us for assistance in identifying the appropriate provider.',
+            ar: 'قد تكون لأي واجهة دفع أو واجهة تقنية خارجية شروط تشغيل مستقلة. وينبغي للمستخدمين مراجعة تلك الشروط قبل تقديم المعلومات. ويمكن إبلاغنا بالمشكلات التي تؤثر في التبرع للمساعدة في تحديد مزوّد الخدمة المعني.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 8 – Third-party links',
+          ar: 'القسم ٨ – روابط الأطراف الثالثة'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'External websites and services are governed by their own terms and privacy policies. We do not control their content or practices. Users should review those policies before interacting with them.',
+            ar: 'تخضع المواقع والخدمات الخارجية لشروطها وسياسات الخصوصية الخاصة بها. ونحن لا نتحكم في محتواها أو ممارساتها. وينبغي للمستخدمين مراجعة تلك السياسات قبل التعامل معها.'
+          },
+          {
+            type: 'p',
+            en: 'A link does not necessarily indicate endorsement or partnership. Users should verify the destination before entering personal or payment information and report suspected fraudulent links to the organisation.',
+            ar: 'لا يدل وجود رابط بالضرورة على تأييد أو شراكة. وينبغي للمستخدمين التحقق من الوجهة قبل إدخال معلومات شخصية أو معلومات دفع، وإبلاغ الجمعية بالروابط التي يُشتبه في أنها احتيالية.'
+          }
+        ]
+      },
+      {
+        heading: { en: 'Section 9 – Privacy', ar: 'القسم ٩ – الخصوصية' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Personal information is handled under the Privacy Policy. Authorized service providers may process information as necessary to operate the website and payments, including cross-border processing where applicable.',
+            ar: 'تُعالج المعلومات الشخصية بموجب سياسة الخصوصية. ويجوز لمزوّدي الخدمات المخوّلين معالجة المعلومات بالقدر اللازم لتشغيل الموقع والمدفوعات، بما في ذلك المعالجة عبر الحدود عند الاقتضاء.'
+          },
+          {
+            type: 'p',
+            en: 'The Privacy Policy explains the purposes for which donor information may be used, the circumstances in which it may be shared and how donors can exercise applicable rights. Information requested for payment verification should be limited to what is necessary.',
+            ar: 'توضّح سياسة الخصوصية الأغراض التي يجوز استخدام معلومات المتبرعين من أجلها، والحالات التي يجوز فيها مشاركتها، وكيف يمكن للمتبرعين ممارسة الحقوق المنطبقة. وينبغي أن تقتصر المعلومات المطلوبة للتحقق من الدفع على ما هو ضروري.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 10 – Errors and omissions',
+          ar: 'القسم ١٠ – الأخطاء والسهو'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'We may correct inaccurate programme descriptions, amounts or other website information. Where an error affects a donation, we will address it in accordance with the refund policy and applicable law.',
+            ar: 'يجوز لنا تصحيح ما يرد على الموقع من أوصاف برامج أو مبالغ أو معلومات أخرى غير دقيقة. وإذا أثّر خطأ في تبرع ما، فسنعالجه وفقاً لسياسة ردّ الأموال والقانون المعمول به.'
+          },
+          {
+            type: 'p',
+            en: 'If a donor notices an incorrect amount, currency or programme designation, they should contact us with the transaction reference. Corrections to website content do not automatically change a previously authorized payment. Any adjustment will be assessed under the applicable payment and refund arrangements.',
+            ar: 'إذا لاحظ المتبرع خطأً في المبلغ أو العملة أو البرنامج المخصَّص له التبرع، فينبغي له التواصل معنا مع ذكر مرجع المعاملة. ولا تؤدي التصحيحات على محتوى الموقع تلقائياً إلى تغيير دفعة سبق التفويض بها. وسيُقيَّم أي تعديل بموجب ترتيبات الدفع وردّ الأموال المطبّقة.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 11 – Prohibited uses',
+          ar: 'القسم ١١ – الاستخدامات المحظورة'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Fraud, unlawful transactions, unauthorized access, malware, phishing, harassment, misleading information and infringement of rights are prohibited. Transactions involving sanctioned persons, entities or jurisdictions may be refused where required by applicable sanctions, including relevant OFAC restrictions and payment-provider requirements.',
+            ar: 'يُحظر الاحتيال والمعاملات غير المشروعة والدخول غير المصرّح به والبرمجيات الخبيثة والتصيّد الاحتيالي والمضايقة والمعلومات المضللة والتعدي على الحقوق. ويجوز رفض المعاملات التي تشمل أشخاصاً أو كيانات أو ولايات قضائية خاضعة للعقوبات حيث تقتضي العقوبات المطبّقة ذلك، بما فيها قيود مكتب مراقبة الأصول الأجنبية الأمريكي (OFAC) ذات الصلة ومتطلبات مزوّد خدمة الدفع.'
+          },
+          {
+            type: 'p',
+            en: 'Users must not use the website to facilitate money laundering, terrorist financing, sanctions evasion or other unlawful activity. The organisation may request information necessary to verify a transaction or decline it where required by law or payment-provider rules. Any screening or reporting will be handled in accordance with applicable obligations.',
+            ar: 'يجب ألا يستخدم المستخدمون الموقع لتسهيل غسل الأموال أو تمويل الإرهاب أو التهرب من العقوبات أو أي نشاط آخر غير مشروع. ويجوز للجمعية طلب المعلومات اللازمة للتحقق من معاملة ما أو رفضها حيث يقتضي ذلك القانون أو قواعد مزوّد خدمة الدفع. ويجري أي تدقيق أو إبلاغ وفقاً للالتزامات المطبّقة.'
+          }
+        ]
+      },
+      {
+        heading: { en: 'Section 12 – Termination', ar: 'القسم ١٢ – الإنهاء' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'We may suspend access for violations or security concerns. Termination does not affect accrued obligations or provisions intended to survive termination, subject to applicable law.',
+            ar: 'يجوز لنا تعليق الدخول بسبب المخالفات أو المخاوف الأمنية. ولا يؤثر الإنهاء في الالتزامات المترتبة أو في الأحكام التي يُقصد بها أن تظل سارية بعد الإنهاء، مع مراعاة القانون المعمول به.'
+          },
+          {
+            type: 'p',
+            en: 'Access restrictions may be applied where reasonably necessary to protect donors, beneficiaries or the integrity of the website. A restriction on website access does not itself cancel a recurring payment authorization; donors should contact us to arrange cancellation where appropriate.',
+            ar: 'يجوز تطبيق قيود على الدخول حيث يكون ذلك ضرورياً بشكل معقول لحماية المتبرعين أو المستفيدين أو سلامة الموقع. ولا يؤدي تقييد الدخول إلى الموقع بحد ذاته إلى إلغاء التفويض بدفعات متكررة؛ وينبغي للمتبرعين التواصل معنا لترتيب الإلغاء عند الاقتضاء.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 13 – Disclaimer of warranties',
+          ar: 'القسم ١٣ – إخلاء المسؤولية عن الضمانات'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Website information and services are provided as available. We do not guarantee uninterrupted or error-free access or specific humanitarian outcomes. Nothing excludes rights or obligations that cannot lawfully be excluded.',
+            ar: 'تُقدَّم معلومات الموقع وخدماته بحسب توافرها. ولا نضمن وصولاً متواصلاً أو خالياً من الأخطاء، ولا نضمن تحقيق نتائج إنسانية محددة. ولا يستبعد أي نص هنا الحقوق أو الالتزامات التي لا يجوز استبعادها قانوناً.'
+          },
+          {
+            type: 'p',
+            en: 'Programme outcomes depend on circumstances including access, funding and beneficiary needs. Website availability may be affected by maintenance or third-party interruptions. Donors should contact us if they cannot establish whether a payment was completed.',
+            ar: 'تعتمد نتائج البرامج على ظروف تشمل إمكانية الوصول والتمويل واحتياجات المستفيدين. وقد يتأثر توافر الموقع بأعمال الصيانة أو بانقطاعات لدى أطراف ثالثة. وينبغي للمتبرعين التواصل معنا إذا تعذّر عليهم التأكد من اكتمال الدفعة.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 14 – Limitation of liability',
+          ar: 'القسم ١٤ – حدود المسؤولية'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'To the extent permitted by law, Khittat Al Ihsan and its representatives are not liable for indirect or consequential losses arising from website use or circumstances beyond reasonable control. This does not exclude liability that cannot lawfully be limited.',
+            ar: 'في الحدود التي يسمح بها القانون، لا تتحمل جمعية خطط الإحسان وممثلوها المسؤولية عن الخسائر غير المباشرة أو التبعية الناشئة عن استخدام الموقع أو عن ظروف خارجة عن السيطرة المعقولة. ولا يستبعد ذلك المسؤولية التي لا يجوز تقييدها قانوناً.'
+          },
+          {
+            type: 'p',
+            en: 'This provision does not remove the organisation’s obligations concerning properly authorized donations, refunds required by law or the protection of personal information. Liability will be assessed in accordance with applicable law and the circumstances of the matter.',
+            ar: 'لا يُسقط هذا الحكم التزامات الجمعية المتعلقة بالتبرعات المصرّح بها أصولاً، أو بالمبالغ الواجب ردّها بموجب القانون، أو بحماية المعلومات الشخصية. وتُقيَّم المسؤولية وفقاً للقانون المعمول به وظروف كل حالة.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 15 – Indemnification',
+          ar: 'القسم ١٥ – التعويض'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'To the extent permitted by law, users are responsible for losses and reasonable costs arising from their unlawful misuse of the website, breach of these Terms or infringement of third-party rights.',
+            ar: 'في الحدود التي يسمح بها القانون، يتحمل المستخدمون المسؤولية عن الخسائر والتكاليف المعقولة الناشئة عن إساءة استخدامهم غير المشروعة للموقع أو مخالفتهم لهذه الشروط أو تعديهم على حقوق أطراف ثالثة.'
+          },
+          {
+            type: 'p',
+            en: 'This responsibility applies only to losses attributable to the user’s conduct to the extent permitted by law. It does not require a user to indemnify the organisation for matters for which the organisation is legally responsible.',
+            ar: 'لا تسري هذه المسؤولية إلا على الخسائر المنسوبة إلى سلوك المستخدم، وفي الحدود التي يسمح بها القانون. ولا تُلزم المستخدم بتعويض الجمعية عن أمور تكون الجمعية مسؤولة عنها قانوناً.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 16 – Severability',
+          ar: 'القسم ١٦ – قابلية الفصل'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'If a provision is unenforceable, the remaining provisions remain effective to the extent permitted by law.',
+            ar: 'إذا كان أي حكم غير قابل للتنفيذ، تظل الأحكام الأخرى سارية في الحدود التي يسمح بها القانون.'
+          },
+          {
+            type: 'p',
+            en: 'Where possible, an invalid provision will be interpreted or limited to the extent necessary to make it enforceable without altering the remaining provisions.',
+            ar: 'حيثما أمكن، يُفسَّر الحكم غير الصالح أو يُقيَّد بالقدر اللازم لجعله قابلاً للتنفيذ من دون تغيير الأحكام الأخرى.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 17 – Waiver and entire agreement',
+          ar: 'القسم ١٧ – التنازل عن الحقوق والاتفاق الكامل'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Failure to enforce a provision does not waive it. These Terms and the accompanying policies constitute the agreement governing website use and donations, subject to applicable law and any specific agreed donation conditions.',
+            ar: 'لا يُعد عدم إنفاذ أي حكم تنازلاً عنه. وتشكّل هذه الشروط والسياسات المرافقة لها الاتفاق الذي يحكم استخدام الموقع والتبرعات، مع مراعاة القانون المعمول به وأي شروط تبرع محددة متفق عليها.'
+          },
+          {
+            type: 'p',
+            en: 'Any specific written restrictions accepted for a donation will continue to apply. A delay in exercising a right does not prevent its later exercise, subject to applicable legal limits.',
+            ar: 'تظل أي قيود خطية محددة قُبلت بشأن تبرع ما سارية. ولا يمنع التأخر في ممارسة حق من ممارسته لاحقاً، مع مراعاة الحدود القانونية المطبّقة.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 18 – Assignment',
+          ar: 'القسم ١٨ – الإحالة إلى الغير'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Users may not transfer their rights or obligations under these Terms without written consent. Any assignment by the organisation is subject to applicable law and donor rights.',
+            ar: 'لا يجوز للمستخدمين نقل حقوقهم أو التزاماتهم بموجب هذه الشروط من دون موافقة خطية. وتخضع أي إحالة من جانب الجمعية للقانون المعمول به ولحقوق المتبرعين.'
+          },
+          {
+            type: 'p',
+            en: 'Any permitted transfer must respect existing donation restrictions, confidentiality obligations and applicable payment authorizations.',
+            ar: 'يجب أن تراعي أي إحالة مسموح بها قيود التبرع القائمة والتزامات السرّية والتفويضات بالدفع المطبّقة.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 19 – Force majeure',
+          ar: 'القسم ١٩ – القوة القاهرة'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Conflict, disasters, government restrictions, outages and other events beyond reasonable control may delay implementation. We will resume affected activities as reasonably practicable.',
+            ar: 'قد تؤدي النزاعات والكوارث والقيود الحكومية والانقطاعات وغيرها من الأحداث الخارجة عن السيطرة المعقولة إلى تأخير التنفيذ. وسنستأنف الأنشطة المتأثرة في أقرب وقت ممكن عملياً وبشكل معقول.'
+          },
+          {
+            type: 'p',
+            en: 'Other examples include interruption of banking services, transport disruption and restrictions on humanitarian access. Where practicable, the organisation will assess alternative implementation arrangements and communicate material changes affecting restricted donations.',
+            ar: 'تشمل الأمثلة الأخرى انقطاع الخدمات المصرفية وتعطّل النقل والقيود على وصول المساعدات الإنسانية. وحيثما أمكن عملياً، ستقيّم الجمعية ترتيبات تنفيذ بديلة وتُبلغ بالتغييرات الجوهرية التي تؤثر في التبرعات المقيّدة.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 20 – Governing law',
+          ar: 'القسم ٢٠ – القانون الحاكم'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'The Republic of Lebanon is the organisation’s country of domicile. These Terms are governed by Lebanese law and disputes are subject to the competent Lebanese courts, without prejudice to mandatory legal rights.',
+            ar: 'الجمهورية اللبنانية هي بلد موطن الجمعية. وتخضع هذه الشروط للقانون اللبناني، وتخضع النزاعات لاختصاص المحاكم اللبنانية المختصة، من دون المساس بالحقوق القانونية الإلزامية.'
+          },
+          {
+            type: 'p',
+            en: 'Donors are encouraged to contact the organisation first to seek resolution of a complaint. This does not prevent access to a competent court, regulator or card issuer where applicable.',
+            ar: 'نشجّع المتبرعين على التواصل مع الجمعية أولاً سعياً إلى حل أي شكوى. ولا يمنع ذلك من اللجوء إلى محكمة مختصة أو جهة رقابية أو الجهة المصدرة للبطاقة عند الاقتضاء.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 21 – Changes to Terms',
+          ar: 'القسم ٢١ – التغييرات على الشروط'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Updates will be published on the website. Material changes will be communicated where required by law. Existing payment authorizations remain subject to applicable consent requirements.',
+            ar: 'تُنشر التحديثات على الموقع. ويُبلَّغ بالتغييرات الجوهرية حيث يقتضي القانون ذلك. وتظل التفويضات بالدفع القائمة خاضعة لمتطلبات الموافقة المطبّقة.'
+          },
+          {
+            type: 'p',
+            en: 'The version published at the time of a transaction applies subject to applicable law. Changes to recurring payment amounts or other material authorization terms require appropriate notice and consent where required.',
+            ar: 'تسري النسخة المنشورة وقت إجراء المعاملة، مع مراعاة القانون المعمول به. وتتطلب التغييرات على مبالغ الدفعات المتكررة أو غيرها من شروط التفويض الجوهرية إشعاراً مناسباً وموافقة حيث يلزم ذلك.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: 'Section 22 – Contact information',
+          ar: 'القسم ٢٢ – معلومات الاتصال'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Meetien Street, Al-Mohntazah Building, Ground Floor, Tripoli, Lebanon. Telephone: +961 6 210607. Email: info@khittatalihsan.org.lb.',
+            ar: 'شارع المئتين، بناية المنتزه، الطابق الأرضي، طرابلس، لبنان. الهاتف: \u2066+961 6 210607\u2069. البريد الإلكتروني: \u2066info@khittatalihsan.org.lb\u2069.'
+          },
+          {
+            type: 'p',
+            en: 'For payment enquiries, include the transaction reference, date, amount and currency, together with a description of the issue. Never include a full card number, PIN or security code in correspondence.',
+            ar: 'في الاستفسارات المتعلقة بالدفع، يُرجى ذكر مرجع المعاملة وتاريخها ومبلغها وعملتها، مع وصف للمشكلة. ولا تُدرج أبداً رقم البطاقة الكامل أو الرقم السرّي (PIN) أو رمز الأمان في المراسلات.'
+          }
+        ]
+      }
+    ]
+  },
+
   /* ------------------------------------------------------------------ */
   {
     slug: 'privacy-policy',
@@ -83,214 +511,189 @@ export const policies: Policy[] = [
     },
     title: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
     summary: {
-      en: 'How we collect, use, store and delete the personal information you give us.',
-      ar: 'كيف نجمع معلوماتك الشخصية ونستخدمها ونحفظها ونحذفها.'
+      en: 'How we collect, use, share and protect your personal information, and the rights you have over it.',
+      ar: 'كيف نجمع معلوماتك الشخصية ونستخدمها ونشاركها ونحميها، وما حقوقك المتعلقة بها.'
     },
-    intro: [
-      {
-        type: 'p',
-        en: 'Khittat Al Ihsan Charitable Organization has always been committed to protecting your privacy. All information provided to us remains confidential and is handled in accordance with Lebanese Law No. 81 of 2018 on Electronic Transactions and Personal Data, and with international good practice in the humanitarian sector. Personal information is used only as set out below.',
-        ar: 'تلتزم جمعية خطط الإحسان الخيرية دائماً بحماية خصوصيتك. تبقى جميع المعلومات المقدّمة إلينا سرّية وتُعالج وفقاً للقانون اللبناني رقم ٨١ لعام ٢٠١٨ المتعلق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي، ووفقاً للممارسات الدولية الفضلى في القطاع الإنساني. ولا تُستخدم المعلومات الشخصية إلا على النحو المبيّن أدناه.'
-      }
-    ],
+    reviewed: websitePoliciesUpdated,
+    intro: [],
     sections: [
       {
         heading: {
-          en: 'What information do we collect?',
-          ar: 'ما المعلومات التي نجمعها؟'
+          en: '1. Information we collect',
+          ar: '١. المعلومات التي نجمعها'
         },
         blocks: [
           {
             type: 'p',
-            en: 'We ask only for the information needed for the purpose stated on our website, in our forms and on our social media channels, so that we can administer the donation, sponsorship or subscription you have chosen.',
-            ar: 'لا نطلب سوى المعلومات اللازمة للغاية المعلنة على موقعنا وفي نماذجنا وعلى قنوات التواصل الاجتماعي الخاصة بنا، لنتمكن من إدارة التبرع أو الكفالة أو الاشتراك الذي اخترته.'
+            en: 'We may collect donor names, contact and billing details, donation and sponsorship records, account information where applicable, and technical information such as IP address, browser, device and website usage. Payment information is processed through authorized payment providers.',
+            ar: 'قد نجمع أسماء المتبرعين وبيانات الاتصال والفوترة الخاصة بهم، وسجلات التبرعات والكفالات، ومعلومات الحساب عند الاقتضاء، والمعلومات التقنية مثل عنوان بروتوكول الإنترنت (IP) والمتصفح والجهاز واستخدام الموقع. وتُعالج معلومات الدفع عبر مزوّدي خدمات دفع مخوّلين.'
           },
           {
             type: 'p',
-            en: 'The mandatory fields are your full name, contact number, email address and donation amount. Recurring giving arrangements ask for the same standard details. Where you give by bank transfer, we record the transfer reference and the name on the transfer so that we can reconcile your gift and issue a receipt.',
-            ar: 'الحقول الإلزامية هي الاسم الكامل ورقم الاتصال والبريد الإلكتروني ومبلغ التبرع. أما ترتيبات التبرع المتكرر فتطلب التفاصيل القياسية نفسها. وعند التبرع عبر التحويل المصرفي، نسجّل مرجع التحويل والاسم الوارد فيه لنتمكن من مطابقة تبرعك وإصدار إيصال به.'
-          },
-          {
-            type: 'p',
-            en: 'We do not store your card details. Donations through this website are completed by manual bank transfer (Wise or a transfer to our Fransabank account), so card numbers never pass through or rest on our systems. Any other information you provide is at your discretion.',
-            ar: 'نحن لا نحفظ تفاصيل بطاقتك. تُستكمل التبرعات عبر هذا الموقع بالتحويل المصرفي اليدوي (عبر Wise أو تحويل إلى حسابنا في بنك فرنسبنك)، وبالتالي لا تمرّ أرقام البطاقات عبر أنظمتنا ولا تُحفظ فيها. وأي معلومات أخرى تقدّمها تكون بمحض إرادتك.'
-          },
-          {
-            type: 'p',
-            en: 'For orphan sponsorship, and for any role that involves contact with children or other people at risk, we collect the additional information needed to verify identity and to complete the vetting required under our Child Protection Policy.',
-            ar: 'في كفالة الأيتام، وفي أي دور يتضمن تواصلاً مع الأطفال أو غيرهم من الأشخاص المعرّضين للخطر، نجمع المعلومات الإضافية اللازمة للتحقق من الهوية وإتمام التدقيق المطلوب بموجب سياسة حماية الطفل لدينا.'
+            en: 'Information may be supplied directly through forms, correspondence or sponsorship applications, or generated when a user interacts with the website. Transaction references and payment status may be received from the payment provider. Only information reasonably necessary for the relevant purpose should be requested.',
+            ar: 'قد تُقدَّم المعلومات مباشرة عبر النماذج أو المراسلات أو طلبات الكفالة، أو تنشأ عند تفاعل المستخدم مع الموقع. وقد نتلقى مراجع المعاملات وحالة الدفع من مزوّد خدمة الدفع. وينبغي ألا تُطلب إلا المعلومات اللازمة بشكل معقول للغرض المعني.'
           }
         ]
       },
       {
         heading: {
-          en: 'How we collect your information',
-          ar: 'كيف نجمع معلوماتك'
+          en: '2. How information is used',
+          ar: '٢. كيفية استخدام المعلومات'
         },
         blocks: [
           {
             type: 'p',
-            en: 'We need your information in order to keep providing you with services, assistance and updates. Information is requested and provided through:',
-            ar: 'نحتاج إلى معلوماتك لنتمكن من الاستمرار في تقديم الخدمات والمساعدة والتحديثات إليك. وتُطلب المعلومات وتُقدَّم من خلال:'
+            en: 'Information may be used to process donations, administer sponsorships, issue confirmations, respond to enquiries, improve services, prevent fraud and meet legal obligations. Marketing communications may be sent where permitted; recipients may opt out.',
+            ar: 'قد تُستخدم المعلومات لمعالجة التبرعات وإدارة الكفالات وإصدار التأكيدات والرد على الاستفسارات وتحسين الخدمات ومنع الاحتيال والوفاء بالالتزامات القانونية. وقد تُرسل رسائل تسويقية حيث يُسمح بذلك؛ ويمكن للمتلقين إلغاء الاشتراك فيها.'
           },
           {
-            type: 'list',
-            en: [
-              'phone enquiries or donations',
-              'visiting our office in Tripoli',
-              'contacting us through our website, WhatsApp or social media',
-              'submitting an online donation or sponsorship form',
-              'fundraising events and community appeals',
-              'making a pledge',
-              'subscriptions and authorisations',
-              'donation details recorded at a Khittat Al Ihsan stand or through a community partner'
-            ],
-            ar: [
-              'الاستفسارات أو التبرعات عبر الهاتف',
-              'زيارة مكتبنا في طرابلس',
-              'التواصل معنا عبر موقعنا أو واتساب أو وسائل التواصل الاجتماعي',
-              'تعبئة نموذج تبرع أو كفالة عبر الإنترنت',
-              'حملات جمع التبرعات والمناشدات المجتمعية',
-              'تقديم تعهّد بالتبرع',
-              'الاشتراكات والتفويضات',
-              'بيانات التبرع المسجّلة في أحد أكشاك خطط الإحسان أو عبر شريك مجتمعي'
-            ]
+            type: 'p',
+            en: 'Donation administration may include reconciliation, responding to payment disputes and maintaining records of donor restrictions. Marketing preferences are separate from essential communications about payments and sponsorships. Donors may request that promotional communications cease without cancelling their sponsorship.',
+            ar: 'قد تشمل إدارة التبرعات إجراء المطابقة، والرد على الاعتراضات على الدفعات، وحفظ سجلات قيود المتبرعين. وتُعد التفضيلات التسويقية منفصلة عن الرسائل الأساسية المتعلقة بالدفعات والكفالات. ويمكن للمتبرعين طلب وقف الرسائل الترويجية من دون إلغاء كفالتهم.'
+          }
+        ]
+      },
+      {
+        heading: { en: '3. Payment security', ar: '٣. أمن الدفع' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Payments are processed through authorized payment service providers. Khittat Al Ihsan does not sell or rent personal information. Full card details and security codes should not be retained by the organisation; payment processing and any recurring-payment tokens must be handled securely through the authorized provider. Donors should not send card details by email.',
+            ar: 'تُعالج الدفعات عبر مزوّدي خدمات دفع مخوّلين. ولا تبيع جمعية خطط الإحسان المعلومات الشخصية ولا تؤجّرها. وينبغي ألا تحتفظ الجمعية ببيانات البطاقة الكاملة أو رموز الأمان؛ ويجب التعامل مع معالجة الدفع وأي رموز مميّزة (tokens) للدفع المتكرر بشكل آمن عبر المزوّد المخوّل. وينبغي للمتبرعين عدم إرسال بيانات البطاقة عبر البريد الإلكتروني.'
+          },
+          {
+            type: 'p',
+            en: 'Payment credentials must be handled through the authorized payment environment. Where recurring payments use a token, the token represents the payment authorization rather than a request for the donor to send card details to staff. Donors should verify the website address and contact their issuer if they suspect misuse.',
+            ar: 'يجب التعامل مع بيانات اعتماد الدفع ضمن بيئة الدفع المخوّلة. وعندما تستخدم الدفعات المتكررة رمزاً مميّزاً، فإن هذا الرمز يمثّل التفويض بالدفع، وليس طلباً من المتبرع لإرسال بيانات بطاقته إلى الموظفين. وينبغي للمتبرعين التحقق من عنوان الموقع والتواصل مع الجهة المصدرة للبطاقة إذا اشتبهوا في إساءة استخدام.'
+          }
+        ]
+      },
+      {
+        heading: { en: '4. Sharing information', ar: '٤. مشاركة المعلومات' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Information may be disclosed only as necessary to authorized payment processors, hosting and IT providers, and competent authorities where required by law. Cross-border processing may occur where necessary and lawful.',
+            ar: 'لا يجوز الإفصاح عن المعلومات إلا بالقدر اللازم لجهات معالجة الدفع المخوّلة، ومزوّدي خدمات الاستضافة وتقنية المعلومات، والسلطات المختصة حيث يقتضي القانون ذلك. وقد تجري المعالجة عبر الحدود حيث يكون ذلك ضرورياً ومشروعاً.'
+          },
+          {
+            type: 'p',
+            en: 'Service providers should receive only the information necessary for their functions and be subject to appropriate confidentiality and security arrangements. Disclosure to authorities may occur in connection with lawful requests, fraud investigations or regulatory obligations. Information processed abroad may be subject to the laws of the relevant jurisdiction.',
+            ar: 'ينبغي ألا يتلقى مزوّدو الخدمات سوى المعلومات اللازمة لأداء مهامهم، وأن يخضعوا لترتيبات مناسبة للسرّية والأمن. وقد يجري الإفصاح للسلطات في إطار الطلبات القانونية أو التحقيقات في الاحتيال أو الالتزامات التنظيمية. وقد تخضع المعلومات المُعالجة في الخارج لقوانين الولاية القضائية المعنية.'
+          }
+        ]
+      },
+      {
+        heading: { en: '5. Data security', ar: '٥. أمن البيانات' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Appropriate technical and organizational safeguards are to be maintained. No online transmission can be guaranteed absolutely secure.',
+            ar: 'يجب الحفاظ على ضمانات تقنية وتنظيمية مناسبة. ولا يمكن ضمان الأمان المطلق لأي نقل للبيانات عبر الإنترنت.'
+          },
+          {
+            type: 'p',
+            en: 'Safeguards should include access restrictions, secure handling of records and appropriate review of suspected security incidents. Staff access should be limited to legitimate operational needs. Where required by law, affected persons or authorities will be notified of relevant incidents.',
+            ar: 'ينبغي أن تشمل الضمانات قيوداً على الوصول، والتعامل الآمن مع السجلات، والمراجعة المناسبة للحوادث الأمنية المشتبه بها. وينبغي أن يقتصر وصول الموظفين على الاحتياجات التشغيلية المشروعة. وحيث يقتضي القانون ذلك، سيُبلَّغ الأشخاص المتأثرون أو السلطات بالحوادث ذات الصلة.'
           }
         ]
       },
       {
         heading: {
-          en: 'Why we ask for information',
-          ar: 'لماذا نطلب المعلومات'
+          en: '6. Third-party websites',
+          ar: '٦. مواقع الأطراف الثالثة'
         },
         blocks: [
           {
             type: 'p',
-            en: 'We prefer to keep regular contact with our donors and to build relationships of trust with donors and sponsors. The information you provide helps us maintain and improve that relationship and develop our programmes and campaigns. If you give us your email address or other personal information by subscribing to one of our lists, it will be used to send you information only on the subject you chose. We will not add you to other lists, nor give your details to any third party, without your approval. We may note your communications with us for training, dispute resolution, or to assist you more effectively. Information is requested strictly to help us with:',
-            ar: 'نحبّ أن نبقى على تواصل منتظم مع متبرعينا وأن نبني علاقات ثقة مع المتبرعين والكافلين. وتساعدنا المعلومات التي تقدّمها في الحفاظ على هذه العلاقة وتحسينها وتطوير برامجنا وحملاتنا. وإذا زوّدتنا ببريدك الإلكتروني أو معلومات شخصية أخرى عبر الاشتراك في إحدى قوائمنا، فستُستخدم لإرسال معلومات عن الموضوع الذي اخترته فقط. ولن نضيفك إلى قوائم أخرى ولن نعطي بياناتك لأي طرف ثالث دون موافقتك. وقد نسجّل ملاحظات عن تواصلك معنا لأغراض التدريب أو تسوية الخلافات أو لمساعدتك بفعالية أكبر. وتُطلب المعلومات حصراً لمساعدتنا في:',
+            en: 'External sites have their own privacy practices. Users should review their policies before providing information.',
+            ar: 'للمواقع الخارجية ممارسات الخصوصية الخاصة بها. وينبغي للمستخدمين مراجعة سياساتها قبل تقديم المعلومات.'
           },
           {
-            type: 'list',
-            en: [
-              'verifying your identity',
-              'updating your details',
-              'processing donations, sponsorships, pledges and subscriptions',
-              'making sure donations and sponsorships are delivered in line with your nomination and our campaign procedures',
-              'communication with sponsored persons',
-              'answering your enquiries',
-              'issuing receipts, statements and sponsorship certificates',
-              'vetting for roles that involve contact with children or other people at risk',
-              'keeping accurate records of our supporters’ history',
-              'keeping supporters informed and updated about our work',
-              'developing our communications and awareness activities'
-            ],
-            ar: [
-              'التحقق من هويتك',
-              'تحديث بياناتك',
-              'معالجة التبرعات والكفالات والتعهّدات والاشتراكات',
-              'التأكد من إيصال التبرعات والكفالات بما يتوافق مع تخصيصك وإجراءات حملاتنا',
-              'التواصل مع الأشخاص المكفولين',
-              'الإجابة على استفساراتك',
-              'إصدار الإيصالات والبيانات وشهادات الكفالة',
-              'التدقيق في المرشحين للأدوار التي تتضمن تواصلاً مع الأطفال أو غيرهم من المعرّضين للخطر',
-              'الاحتفاظ بسجلات دقيقة لتاريخ داعمينا',
-              'إبقاء الداعمين على اطلاع ومتابعة لعملنا',
-              'تطوير أنشطتنا في التواصل والتوعية'
-            ]
+            type: 'p',
+            en: 'This policy applies to information handled by Khittat Al Ihsan. When users move to an external website, that provider’s own privacy terms may apply, including to payment authentication.',
+            ar: 'تنطبق هذه السياسة على المعلومات التي تتعامل معها جمعية خطط الإحسان. وعند انتقال المستخدمين إلى موقع خارجي، قد تسري شروط الخصوصية الخاصة بذلك المزوّد، بما في ذلك على مصادقة الدفع.'
           }
         ]
       },
       {
         heading: {
-          en: 'Sharing information across borders',
-          ar: 'مشاركة المعلومات عبر الحدود'
+          en: '7. Cookies and tracking',
+          ar: '٧. ملفات تعريف الارتباط والتتبّع'
         },
         blocks: [
           {
             type: 'p',
-            en: 'Khittat Al Ihsan Charitable Organization delivers its programmes in Lebanon, but many of our donors, partner organisations and institutional funders are based outside the country, including Lebanese expatriate communities. We will explain the process and obtain your consent before any personal information is provided to a recipient outside Lebanon for the purpose of the service you have nominated.',
-            ar: 'تنفّذ جمعية خطط الإحسان الخيرية برامجها في لبنان، لكن كثيراً من متبرعينا والمنظمات الشريكة والجهات المانحة المؤسسية يتواجدون خارج البلاد، بمن فيهم أبناء المجتمعات اللبنانية المغتربة. وسنشرح لك الإجراء ونحصل على موافقتك قبل تقديم أي معلومات شخصية إلى جهة متلقّية خارج لبنان لغرض الخدمة التي خصّصتها.'
+            en: 'Cookies and similar technologies may be used for website functionality, analytics and marketing where applicable. Users may manage cookies through browser settings and any available consent controls.',
+            ar: 'قد تُستخدم ملفات تعريف الارتباط والتقنيات المماثلة لتشغيل وظائف الموقع والتحليلات والتسويق عند الاقتضاء. ويمكن للمستخدمين إدارة ملفات تعريف الارتباط من خلال إعدادات المتصفح وأي أدوات متاحة للموافقة.'
           },
           {
             type: 'p',
-            en: 'Where you have funded a specific project, or where you sponsor a child, your name, the nominated name of the donor, and in some programmes your contact number or email address may be shared with the partner organisation or programme manager responsible for that project, so that reports, correspondence or verification can reach you. This information is accessed only by the manager or service provider responsible for the programme, and does not change our commitment to safeguarding your privacy.',
-            ar: 'إذا موّلت مشروعاً محدداً أو كفلت طفلاً، فقد تُشارَك اسمك والاسم المخصّص للمتبرع، وفي بعض البرامج رقم اتصالك أو بريدك الإلكتروني، مع المنظمة الشريكة أو مدير البرنامج المسؤول عن ذلك المشروع، كي تصلك التقارير أو المراسلات أو وثائق التحقق. ولا يصل إلى هذه المعلومات إلا المدير أو مقدّم الخدمة المسؤول عن البرنامج، وهذا لا يغيّر التزامنا بحماية خصوصيتك.'
-          },
-          {
-            type: 'p',
-            en: 'Our partners and external service providers are required to handle your personal information lawfully, carefully and in line with this policy. You should be aware that where information is disclosed outside Lebanon, the protections and remedies available in the receiving jurisdiction may differ from those under Lebanese law. This does not reduce our own responsibility to safeguard your privacy.',
-            ar: 'يُطلب من شركائنا ومقدّمي الخدمات الخارجيين التعامل مع معلوماتك الشخصية بشكل قانوني وبعناية وبما يتوافق مع هذه السياسة. وينبغي أن تعلم أن أوجه الحماية وسبل الانتصاف المتاحة في الدولة المتلقّية قد تختلف عن تلك المتاحة بموجب القانون اللبناني عند الإفصاح عن المعلومات خارج لبنان. ولا يقلّل ذلك من مسؤوليتنا في حماية خصوصيتك.'
+            en: 'Essential cookies may support sessions and security; analytics or preference cookies may support website improvement. Where consent is required for non-essential technologies, it should be obtained through appropriate controls. Disabling certain cookies may affect website functionality.',
+            ar: 'قد تدعم ملفات تعريف الارتباط الأساسية الجلسات والأمان؛ وقد تدعم ملفات التحليلات أو التفضيلات تحسين الموقع. وحيث تلزم الموافقة على التقنيات غير الأساسية، ينبغي الحصول عليها من خلال أدوات مناسبة. وقد يؤثر تعطيل بعض ملفات تعريف الارتباط في وظائف الموقع.'
           }
         ]
       },
       {
-        heading: { en: 'Information safety', ar: 'أمان المعلومات' },
+        heading: { en: '8. Data retention', ar: '٨. الاحتفاظ بالبيانات' },
         blocks: [
           {
             type: 'p',
-            en: 'Some areas of our website link to other sites, such as partners or funders. Those sites are not controlled by Khittat Al Ihsan Charitable Organization and we cannot take responsibility for their content, offers or privacy practices.',
-            ar: 'تربط بعض أقسام موقعنا بمواقع أخرى، مثل مواقع الشركاء أو الجهات المانحة. وهذه المواقع ليست تحت سيطرة جمعية خطط الإحسان الخيرية، ولا يمكننا تحمّل المسؤولية عن محتواها أو عروضها أو ممارساتها في الخصوصية.'
+            en: 'Personal information is retained only as necessary for the stated purposes and applicable legal, accounting and recordkeeping requirements.',
+            ar: 'لا يُحتفظ بالمعلومات الشخصية إلا بالقدر اللازم للأغراض المعلنة وللمتطلبات القانونية والمحاسبية ومتطلبات حفظ السجلات المطبّقة.'
           },
           {
             type: 'p',
-            en: 'Our website uses secure, encrypted connections for its forms, and your browser will indicate whether the information you are sending is encrypted. Because donations are completed by bank transfer, no card details are collected, revealed or stored on our website. Our staff are obliged to keep personal and financial information confidential and secure. Please note that while we work to protect your privacy through law, policy and technical measures, no data sent over the internet can be guaranteed to be completely secure, and we therefore cannot warrant the security of information you provide online.',
-            ar: 'يستخدم موقعنا اتصالات آمنة ومشفّرة لنماذجه، وسيُظهر لك متصفحك ما إذا كانت المعلومات التي ترسلها مشفّرة. ولأن التبرعات تُستكمل بالتحويل المصرفي، فلا تُجمع تفاصيل البطاقات ولا تُكشف ولا تُحفظ على موقعنا. ويلتزم موظفونا بالحفاظ على سرّية المعلومات الشخصية والمالية وأمانها. ويُرجى العلم أننا نعمل على حماية خصوصيتك بالقانون والسياسات والتدابير التقنية، لكن لا يمكن ضمان أمان أي بيانات تُرسل عبر الإنترنت بشكل كامل، وبالتالي لا يمكننا ضمان أمان المعلومات التي تقدّمها عبر الإنترنت.'
+            en: 'Retention periods depend on the purpose of collection and applicable accounting, audit, legal and dispute-resolution requirements. Information no longer required should be securely deleted or anonymized, subject to lawful retention obligations.',
+            ar: 'تعتمد مدد الاحتفاظ على الغرض من الجمع وعلى المتطلبات المطبّقة المتعلقة بالمحاسبة والتدقيق والقانون وتسوية النزاعات. وينبغي حذف المعلومات التي لم تعد لازمة بشكل آمن أو إخفاء هويتها، مع مراعاة التزامات الاحتفاظ القانونية.'
+          }
+        ]
+      },
+      {
+        heading: { en: '9. Your rights', ar: '٩. حقوقك' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Donors may contact us to request access, correction, deletion or restriction of their personal information, subject to applicable law and required record retention.',
+            ar: 'يمكن للمتبرعين التواصل معنا لطلب الاطلاع على معلوماتهم الشخصية أو تصحيحها أو حذفها أو تقييد معالجتها، مع مراعاة القانون المعمول به ومتطلبات الاحتفاظ بالسجلات.'
+          },
+          {
+            type: 'p',
+            en: 'Requests should identify the information concerned and the requested action. Reasonable identity verification may be necessary before disclosure or alteration. A request to delete information may be limited where records must be retained for legal or accounting purposes.',
+            ar: 'ينبغي أن تحدد الطلبات المعلومات المعنية والإجراء المطلوب. وقد يلزم التحقق من الهوية بشكل معقول قبل الإفصاح عن المعلومات أو تعديلها. وقد يكون طلب حذف المعلومات محدوداً حيث يجب الاحتفاظ بالسجلات لأغراض قانونية أو محاسبية.'
+          }
+        ]
+      },
+      {
+        heading: { en: '10. Children’s privacy', ar: '١٠. خصوصية الأطفال' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Online payments are intended for adults with legal capacity. Beneficiary and sponsored-child information must be handled separately with appropriate safeguarding and confidentiality.',
+            ar: 'الدفعات الإلكترونية مخصصة للبالغين المتمتعين بالأهلية القانونية. ويجب التعامل مع معلومات المستفيدين والأطفال المكفولين بشكل منفصل، مع توفير الحماية والسرّية المناسبتين.'
+          },
+          {
+            type: 'p',
+            en: 'Sponsorship does not give donors unrestricted access to a child’s personal information or direct contact details. Reports and images should be shared only where appropriate authorization and safeguarding requirements are satisfied.',
+            ar: 'لا تمنح الكفالة المتبرعين وصولاً غير مقيّد إلى المعلومات الشخصية للطفل أو بيانات الاتصال المباشر به. وينبغي ألا تُشارك التقارير والصور إلا عند استيفاء متطلبات التفويض والحماية المناسبة.'
           }
         ]
       },
       {
         heading: {
-          en: 'Protection of children and young people',
-          ar: 'حماية الأطفال والأحداث'
+          en: '11. Policy updates and contact',
+          ar: '١١. تحديثات السياسة والاتصال'
         },
         blocks: [
           {
             type: 'p',
-            en: 'We are diligent in safeguarding children and young people. If you are 18 or over, we will generally assume that you can make your own privacy decisions. If you are under 18, or do not have the capacity to make your own decisions, we will confirm your decision with a parent or legal guardian.',
-            ar: 'نحن حريصون على حماية الأطفال والأحداث. فإذا كنت في الثامنة عشرة أو أكثر، فسنفترض عموماً أنك قادر على اتخاذ قراراتك بشأن خصوصيتك. وإذا كنت دون الثامنة عشرة أو غير قادر على اتخاذ قراراتك بنفسك، فسنؤكد قرارك مع أحد الوالدين أو الوصي القانوني.'
+            en: 'Updates will be published on the website. Privacy enquiries: Meetien Street, Al-Mohntazah Building, Ground Floor, Tripoli, Lebanon. Telephone: +961 6 210607. Email: info@khittatalihsan.org.lb.',
+            ar: 'تُنشر التحديثات على الموقع. لاستفسارات الخصوصية: شارع المئتين، بناية المنتزه، الطابق الأرضي، طرابلس، لبنان. الهاتف: \u2066+961 6 210607\u2069. البريد الإلكتروني: \u2066info@khittatalihsan.org.lb\u2069.'
           },
           {
             type: 'p',
-            en: 'We also ask you to be careful with images of children published on our website and social media. Please respect the trust of the consent given by parents, guardians and community leaders by not copying, sharing or misusing these images. See our Child Protection Policy for more.',
-            ar: 'كما نطلب منك التعامل بحذر مع صور الأطفال المنشورة على موقعنا ووسائل التواصل الاجتماعي. يُرجى احترام الثقة التي منحها الوالدون والأوصياء وقادة المجتمع بموافقتهم، وذلك بعدم نسخ هذه الصور أو مشاركتها أو إساءة استخدامها. وللمزيد، راجع سياسة حماية الطفل لدينا.'
-          }
-        ]
-      },
-      {
-        heading: {
-          en: 'Policies and legal obligations',
-          ar: 'السياسات والالتزامات القانونية'
-        },
-        blocks: [
-          {
-            type: 'p',
-            en: 'By using our website and social media, or by taking part in any donation or programme associated with Khittat Al Ihsan Charitable Organization, you agree to this Privacy Policy, our Child Protection Policy, our Safeguarding and PSEAH Policy, and our data deletion commitments below. Policies published on our website may change from time to time; this clause is your notice of possible variation. While we have policies and procedures in place to safeguard your personal information, we may be required to disclose information where we are served with an order from a competent Lebanese judicial authority.',
-            ar: 'باستخدامك موقعنا ووسائل تواصلنا الاجتماعي، أو بمشاركتك في أي تبرع أو برنامج مرتبط بجمعية خطط الإحسان الخيرية، فإنك توافق على سياسة الخصوصية هذه وسياسة حماية الطفل وسياسة الحماية من الاستغلال والانتهاك والتحرش الجنسيين والتزاماتنا بحذف البيانات الواردة أدناه. وقد تتغيّر السياسات المنشورة على موقعنا من وقت إلى آخر؛ وهذا البند هو إشعارك باحتمال التعديل. وعلى الرغم من وجود سياسات وإجراءات لحماية معلوماتك الشخصية، فقد نكون مُلزَمين بالإفصاح عن المعلومات عند تبلّغنا قراراً من سلطة قضائية لبنانية مختصة.'
-          }
-        ]
-      },
-      {
-        heading: { en: 'Data deletion', ar: 'حذف البيانات' },
-        blocks: [
-          {
-            type: 'p',
-            en: 'We respect your right to have your information removed from our database. You may request deletion by writing to us at the address below with enough detail to identify your records. You will receive an email asking you to confirm your identity before the deletion is carried out, and a confirmation once it is complete.',
-            ar: 'نحترم حقك في إزالة معلوماتك من قاعدة بياناتنا. ويمكنك طلب الحذف بمراسلتنا على العنوان الواردة أدناه مع تفاصيل كافية لتحديد سجلاتك. وستتلقى رسالة إلكترونية تطلب منك تأكيد هويتك قبل تنفيذ الحذف، ثم تأكيداً عند إتمامه.'
-          },
-          {
-            type: 'p',
-            en: 'Please note that we may need to retain a limited set of accounting and donation records for the period required by Lebanese law and by our auditors, even after a deletion request. Where that applies, we will tell you what is being retained and why.',
-            ar: 'ويُرجى العلم بأننا قد نحتاج إلى الاحتفاظ بمجموعة محدودة من السجلات المحاسبية وسجلات التبرعات للمدة التي يقتضيها القانون اللبناني ويطلبها مدققو حساباتنا، حتى بعد طلب الحذف. وفي هذه الحالة سنخبرك بما نحتفظ به وسبب الاحتفاظ به.'
-          }
-        ]
-      },
-      {
-        heading: { en: 'Giving you control', ar: 'منحك التحكّم' },
-        blocks: [
-          {
-            type: 'p',
-            en: 'If you would like to know what information we hold about you, or wish to correct or amend any personal information, please contact our Complaints Officer, who will address your request promptly. When contacting us, please include your full name, telephone number, address and email address.',
-            ar: 'إذا رغبت في معرفة المعلومات التي نحتفظ بها عنك، أو أردت تصحيح أي معلومات شخصية أو تعديلها، فيُرجى التواصل مع مسؤول الشكاوى لدينا، الذي سيعالج طلبك بسرعة. وعند التواصل معنا، يُرجى تضمين اسمك الكامل ورقم هاتفك وعنوانك وبريدك الإلكتروني.'
+            en: 'Privacy enquiries should describe the issue without including unnecessary sensitive information. Material changes to this policy will be communicated where required by applicable law.',
+            ar: 'ينبغي أن تصف استفسارات الخصوصية المشكلة من دون تضمين معلومات حساسة غير ضرورية. وسيُبلَّغ بالتغييرات الجوهرية على هذه السياسة حيث يقتضي القانون المعمول به ذلك.'
           }
         ]
       }
@@ -299,87 +702,112 @@ export const policies: Policy[] = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'terms-and-conditions',
-    eyebrow: { en: 'LEGAL INFORMATION', ar: 'معلومات قانونية' },
-    title: { en: 'Terms and Conditions', ar: 'الشروط والأحكام' },
-    summary: {
-      en: 'The terms on which this website and its donation facilities are provided.',
-      ar: 'الشروط التي يُقدَّم بموجبها هذا الموقع وخدمات التبرع فيه.'
+    slug: 'shipping-and-delivery-policy',
+    eyebrow: {
+      en: 'DONATION AND PROJECT DELIVERY',
+      ar: 'تنفيذ التبرعات والمشاريع'
     },
-    intro: [
-      {
-        type: 'p',
-        en: 'Use of this site, provided by Khittat Al Ihsan Charitable Organization, is subject to the following Terms and Conditions. Your use constitutes acceptance of these Terms and Conditions as at the date of your first use of the site.',
-        ar: 'يخضع استخدام هذا الموقع، الذي تقدّمه جمعية خطط الإحسان الخيرية، للشروط والأحكام الآتية. ويُعدّ استخدامك له قبولاً لهذه الشروط والأحكام بتاريخ أول استخدام لك للموقع.'
-      }
-    ],
+    title: { en: 'Shipping and Delivery Policy', ar: 'سياسة الشحن والتسليم' },
+    summary: {
+      en: 'How donations are processed and charitable assistance is delivered. No physical goods are sold or shipped.',
+      ar: 'كيف تُعالج التبرعات وتُقدَّم المساعدات الخيرية. لا تُباع أي سلع مادية ولا تُشحن.'
+    },
+    reviewed: websitePoliciesUpdated,
+    intro: [],
     sections: [
       {
-        heading: { en: 'Use of this site', ar: 'استخدام هذا الموقع' },
-        blocks: [
-          {
-            type: 'list',
-            en: [
-              'Khittat Al Ihsan Charitable Organization reserves the right to change these Terms and Conditions at any time by posting changes online. Your continued use of the site after changes are posted constitutes acceptance of this agreement as modified.',
-              'You agree to use this site only for lawful purposes, and in a manner that does not infringe the rights of, or restrict or inhibit the use and enjoyment of the site by, any third party.',
-              'We do not warrant that the functions contained in the material on this site will be uninterrupted or error-free, that defects will be corrected, or that this site and the server that makes it available are free of viruses or bugs.',
-              'Material on this site comes from a variety of sources and authors, including staff members, volunteers, partners and supporters.',
-              'This site and the information, names, images, pictures and logos relating to Khittat Al Ihsan Charitable Organization are provided “as is”, without any representation or endorsement and without warranty of any kind, whether express or implied. To the maximum extent permitted by law, we will not be liable for any damages, including without limitation indirect or consequential damages.',
-              'We strive to keep the information on this site up to date, but cannot guarantee that it is complete or entirely accurate.',
-              'Use of the material on this site for educational purposes is encouraged. Permission is granted for articles and illustrations to be reproduced for educational or personal use with proper acknowledgment of the source.',
-              'Copyright in some text or images may be held by third parties. Permission must be requested from the copyright owner.',
-              'Commercial use or publication of any item is strictly prohibited without prior written authorisation.',
-              'This site contains links to external websites. Khittat Al Ihsan Charitable Organization takes no responsibility for the content of external sites.',
-              'The Khittat Al Ihsan logo and name must not be used without written permission.',
-              'Please see our Privacy Policy for how the information you provide will be used and stored.',
-              'Any communication transmitted to public areas of the site is treated as non-confidential and non-proprietary.',
-              'If there is any conflict between these Terms and Conditions and the specific terms of a campaign or agreement, the latter shall prevail.',
-              'Where funds received for a campaign exceed the target, the excess will be applied to similar relief work within our stated mission, and we will say so in our reporting.',
-              'If these Terms and Conditions are not accepted in full, use of this site must be discontinued immediately.'
-            ],
-            ar: [
-              'تحتفظ جمعية خطط الإحسان الخيرية بالحق في تعديل هذه الشروط والأحكام في أي وقت عبر نشر التعديلات على الموقع. ويُعدّ استمرارك في استخدام الموقع بعد نشر التعديلات قبولاً لهذا الاتفاق بصيغته المعدّلة.',
-              'توافق على استخدام هذا الموقع للأغراض المشروعة فقط، وبطريقة لا تنتهك حقوق أي طرف ثالث ولا تقيّد استخدامه للموقع أو تعيقه.',
-              'لا نضمن أن تكون الوظائف الواردة في مواد هذا الموقع متواصلة أو خالية من الأخطاء، ولا أن تُصحَّح العيوب، ولا أن يكون هذا الموقع والمُخدّم الذي يتيحه خاليين من الفيروسات أو العلل البرمجية.',
-              'تأتي مواد هذا الموقع من مصادر ومؤلفين متعددين، منهم الموظفون والمتطوعون والشركاء والداعمون.',
-              'يُقدَّم هذا الموقع وما يتصل بجمعية خطط الإحسان الخيرية من معلومات وأسماء وصور وشعارات «كما هو»، بدون أي إقرار أو تبنٍّ وبدون ضمان من أي نوع، صريح أو ضمني. وإلى أقصى حد يسمح به القانون، لن نكون مسؤولين عن أي أضرار، بما فيها على سبيل المثال لا الحصر الأضرار غير المباشرة أو التبعية.',
-              'نسعى لإبقاء المعلومات على هذا الموقع محدَّثة، لكننا لا نضمن أنها كاملة أو دقيقة تماماً.',
-              'نشجّع استخدام مواد هذا الموقع للأغراض التعليمية. ويُسمح بإعادة إنتاج المقالات والصور التوضيحية للاستخدام التعليمي أو الشخصي مع الإشارة الصحيحة إلى المصدر.',
-              'قد تكون حقوق نشر بعض النصوص أو الصور مملوكة لأطراف ثالثة. ويجب طلب الإذن من مالك حقوق النشر.',
-              'يُمنع منعاً تاماً الاستخدام التجاري أو نشر أي عنصر دون إذن كتابي مسبق.',
-              'يحتوي هذا الموقع على روابط لمواقع خارجية. ولا تتحمّل جمعية خطط الإحسان الخيرية أي مسؤولية عن محتوى المواقع الخارجية.',
-              'لا يجوز استخدام شعار خطط الإحسان أو اسمها دون إذن كتابي.',
-              'يُرجى مراجعة سياسة الخصوصية لمعرفة كيفية استخدام المعلومات التي تقدّمها وتخزينها.',
-              'تُعدّ أي مراسلة تُنقل إلى المناطق العامة من الموقع غير سرّية وغير مملوكة حصراً.',
-              'في حال وجود أي تعارض بين هذه الشروط والأحكام والشروط الخاصة بحملة أو اتفاق معيّن، تسود الشروط الخاصة.',
-              'إذا تجاوزت الأموال المستلمة لحملة ما المبلغ المستهدف، فسيُوجَّه الفائض إلى أعمال إغاثة مماثلة تدخل في نطاق رسالتنا المعلنة، وسنوضّح ذلك في تقاريرنا.',
-              'إذا لم تُقبل هذه الشروط والأحكام بالكامل، فيجب التوقف عن استخدام هذا الموقع فوراً.'
-            ]
-          }
-        ]
-      },
-      {
-        heading: { en: 'Donations', ar: 'التبرعات' },
+        heading: { en: '1. Shipping costs', ar: '١. تكاليف الشحن' },
         blocks: [
           {
             type: 'p',
-            en: 'Donations made through this site are completed by manual bank transfer. A donation is recorded once the transfer reaches our account and is matched to your reference. Receipts are issued by email. Donations designated to a specific campaign are applied to that campaign, subject to the excess-funds clause above.',
-            ar: 'تُستكمل التبرعات عبر هذا الموقع بالتحويل المصرفي اليدوي. ويُسجَّل التبرع عند وصول التحويل إلى حسابنا ومطابقته بمرجعك. وتُصدر الإيصالات بالبريد الإلكتروني. وتُوجَّه التبرعات المخصّصة لحملة معيّنة إلى تلك الحملة، مع مراعاة بند الأموال الفائضة الواردة أعلاه.'
+            en: 'Not applicable. The website accepts donations and sponsorship payments only; no physical products are sold or shipped to donors.',
+            ar: 'لا تنطبق. يقبل الموقع التبرعات ودفعات الكفالة فقط؛ ولا تُباع أي منتجات مادية للمتبرعين ولا تُشحن إليهم.'
           },
           {
             type: 'p',
-            en: 'As all contributions are donations, we are not usually able to give refunds. Where a refund is issued it is at our discretion and must be requested within 30 days of payment. Please see our Refund Policy for the full criteria and procedure.',
-            ar: 'بما أن جميع المساهمات هي تبرعات، فإننا عادةً لا نستطيع ردّها. وفي حال ردّ أي مبلغ، يكون ذلك بحسب تقديرنا ويجب طلبه خلال ٣٠ يوماً من الدفع. يُرجى مراجعة سياسة ردّ التبرعات للاطلاع على المعايير والإجراء الكامل.'
+            en: 'No postage, courier or delivery charge is payable by a donor for receiving goods, because the website does not offer goods for sale. Programme logistics are distinct from commercial shipping charges.',
+            ar: 'لا يتحمل المتبرع أي رسوم بريد أو نقل أو توصيل مقابل استلام سلع، لأن الموقع لا يعرض سلعاً للبيع. وتختلف الخدمات اللوجستية للبرامج عن رسوم الشحن التجاري.'
           }
         ]
       },
       {
-        heading: { en: 'Governing law', ar: 'القانون الحاكم' },
+        heading: {
+          en: '2. Processing and delivery times',
+          ar: '٢. مدة المعالجة والتنفيذ'
+        },
         blocks: [
           {
             type: 'p',
-            en: 'These Terms and Conditions are governed by and construed in accordance with the laws of the Lebanese Republic. Any dispute arising from them falls within the jurisdiction of the competent courts of Tripoli, Lebanon.',
-            ar: 'تخضع هذه الشروط والأحكام لقوانين الجمهورية اللبنانية وتُفسَّر وفقاً لها. وتختص المحاكم المختصة في طرابلس، لبنان، بالنظر في أي نزاع ينشأ عنها.'
+            en: 'Donations are processed subject to payment authorization. Confirmation is provided through the available checkout or communication channel. Humanitarian implementation timelines depend on the programme, funding, access and operational conditions and are not guaranteed unless expressly agreed.',
+            ar: 'تُعالج التبرعات رهناً بالتفويض بالدفع. ويُقدَّم التأكيد عبر قناة الدفع أو التواصل المتاحة. وتعتمد المُهل الزمنية للتنفيذ الإنساني على البرنامج والتمويل وإمكانية الوصول والظروف التشغيلية، وهي غير مضمونة ما لم يُتفق على ذلك صراحةً.'
+          },
+          {
+            type: 'p',
+            en: 'Payment processing begins when the donor submits the transaction for authorization. If confirmation is missing, the donor should check the payment status before submitting a second payment. Project implementation may require procurement, beneficiary assessment, partner coordination and access arrangements. Any programme-specific schedule communicated to a donor remains subject to its stated conditions.',
+            ar: 'تبدأ معالجة الدفع عندما يرسل المتبرع المعاملة للتفويض. وإذا لم يصل التأكيد، فينبغي للمتبرع التحقق من حالة الدفع قبل إرسال دفعة ثانية. وقد يتطلب تنفيذ المشروع أعمال شراء وتقييماً للمستفيدين وتنسيقاً مع الشركاء وترتيبات للوصول. ويظل أي جدول زمني خاص ببرنامج معيّن يُبلَّغ به المتبرع خاضعاً للشروط المبيّنة فيه.'
+          }
+        ]
+      },
+      {
+        heading: { en: '3. Delivery method', ar: '٣. طريقة التسليم' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Charitable assistance is delivered to eligible beneficiaries through the organisation or its authorized implementing partners. Donors do not receive physical goods. Project updates may be provided where available and appropriate, subject to beneficiary privacy.',
+            ar: 'تُقدَّم المساعدات الخيرية إلى المستفيدين المستحقين عبر الجمعية أو شركائها المنفّذين المخوّلين. ولا يتلقى المتبرعون سلعاً مادية. وقد تُقدَّم تحديثات عن المشاريع حيث تكون متاحة ومناسبة، مع مراعاة خصوصية المستفيدين.'
+          },
+          {
+            type: 'p',
+            en: 'Assistance may be delivered through distributions, services or other programme activities according to assessed needs. Updates may include reports or photographs when available, but personal information about beneficiaries will not be disclosed merely because a donation has been made.',
+            ar: 'قد تُقدَّم المساعدات من خلال التوزيعات أو الخدمات أو أنشطة البرامج الأخرى وفقاً للاحتياجات المقيَّمة. وقد تتضمن التحديثات تقارير أو صوراً عند توافرها، لكن لن يُفصح عن المعلومات الشخصية للمستفيدين لمجرد تقديم تبرع.'
+          }
+        ]
+      },
+      {
+        heading: {
+          en: '4. Customs, duties and taxes',
+          ar: '٤. الجمارك والرسوم والضرائب'
+        },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Not applicable to donor shipping. Any operational logistics costs associated with charitable projects are managed under the relevant programme arrangements.',
+            ar: 'لا تنطبق على الشحن إلى المتبرعين. وتُدار أي تكاليف لوجستية تشغيلية مرتبطة بالمشاريع الخيرية ضمن ترتيبات البرامج المعنية.'
+          },
+          {
+            type: 'p',
+            en: 'Where charitable projects involve transport or imports, relevant operational charges are managed within programme arrangements and applicable legal requirements. Donors are not recipients of imported merchandise through this website.',
+            ar: 'عندما تتضمن المشاريع الخيرية نقلاً أو استيراداً، تُدار الرسوم التشغيلية ذات الصلة ضمن ترتيبات البرنامج والمتطلبات القانونية المطبّقة. ولا يُعد المتبرعون متلقّين لبضائع مستوردة عبر هذا الموقع.'
+          }
+        ]
+      },
+      {
+        heading: { en: '5. Delivery issues', ar: '٥. مشكلات التسليم' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'If implementation is delayed or affected by circumstances beyond reasonable control, the organisation will take reasonable steps to address the issue. Donors may contact us regarding missing payment confirmations or project enquiries.',
+            ar: 'إذا تأخر التنفيذ أو تأثر بظروف خارجة عن السيطرة المعقولة، فستتخذ الجمعية خطوات معقولة لمعالجة المشكلة. ويمكن للمتبرعين التواصل معنا بشأن تأكيدات الدفع التي لم تصلهم أو الاستفسارات المتعلقة بالمشاريع.'
+          },
+          {
+            type: 'p',
+            en: 'Where a project cannot proceed as planned, the organisation will assess reasonable alternatives consistent with donor restrictions and applicable law. A delay in implementation does not automatically create a refund entitlement; any refund request will be considered under the refund policy.',
+            ar: 'إذا تعذّر تنفيذ مشروع كما هو مخطط له، فستقيّم الجمعية البدائل المعقولة المتوافقة مع قيود المتبرع والقانون المعمول به. ولا يُنشئ التأخر في التنفيذ تلقائياً حقاً في استرداد المبلغ؛ وسيُنظر في أي طلب استرداد بموجب سياسة ردّ الأموال.'
+          }
+        ]
+      },
+      {
+        heading: { en: '6. Contact', ar: '٦. الاتصال' },
+        blocks: [
+          {
+            type: 'p',
+            en: 'Meetien Street, Al-Mohntazah Building, Ground Floor, Tripoli, Lebanon. Telephone: +961 6 210607. Email: info@khittatalihsan.org.lb.',
+            ar: 'شارع المئتين، بناية المنتزه، الطابق الأرضي، طرابلس، لبنان. الهاتف: \u2066+961 6 210607\u2069. البريد الإلكتروني: \u2066info@khittatalihsan.org.lb\u2069.'
+          },
+          {
+            type: 'p',
+            en: 'For a missing confirmation, provide the payment date, amount, currency and transaction reference if available. For project enquiries, identify the programme or sponsorship concerned.',
+            ar: 'في حال عدم وصول التأكيد، يُرجى ذكر تاريخ الدفع والمبلغ والعملة ومرجع المعاملة إن وُجد. وفي الاستفسارات المتعلقة بالمشاريع، يُرجى تحديد البرنامج أو الكفالة المعنية.'
           }
         ]
       }
@@ -390,229 +818,77 @@ export const policies: Policy[] = [
   {
     slug: 'refund-policy',
     eyebrow: { en: 'DONOR CARE', ar: 'رعاية المتبرعين' },
-    title: { en: 'Refund Policy', ar: 'سياسة ردّ التبرعات' },
-    summary: {
-      en: 'When a donation can be refunded, what is excluded, and how to request one.',
-      ar: 'متى يمكن ردّ التبرع، وما المستثنى من ذلك، وكيفية تقديم الطلب.'
+    title: {
+      en: 'Refund, Cancellation and Exchange Policy',
+      ar: 'سياسة ردّ الأموال والإلغاء والاستبدال'
     },
-    intro: [
-      {
-        type: 'p',
-        en: 'This policy sets the standards, provides guidance and specifies how Khittat Al Ihsan Charitable Organization handles refunds on donations received.',
-        ar: 'تحدّد هذه السياسة المعايير وتوفّر التوجيه وتبيّن كيف تتعامل جمعية خطط الإحسان الخيرية مع ردّ التبرعات المستلمة.'
-      }
-    ],
+    summary: {
+      en: 'When a donation can be refunded and how to cancel a recurring sponsorship.',
+      ar: 'متى يمكن ردّ التبرع وكيفية إلغاء كفالة متكررة.'
+    },
+    reviewed: websitePoliciesUpdated,
+    intro: [],
     sections: [
       {
-        heading: { en: 'Purpose', ar: 'الغاية' },
+        heading: { en: '1. Refund policy', ar: '١. سياسة ردّ الأموال' },
         blocks: [
           {
             type: 'p',
-            en: 'The policy is designed to ensure that:',
-            ar: 'صُمّمت هذه السياسة لضمان ما يلي:'
+            en: 'Charitable donations and completed sponsorship payments are generally non-refundable. Refund requests may be considered for duplicate or incorrect transactions, subject to verification and applicable law. Contact us promptly with the transaction reference, date, amount and reason. Approved refunds are returned to the original payment method; timing depends on the payment provider and issuing bank. Unauthorized transactions should also be reported to the card issuer.',
+            ar: 'التبرعات الخيرية ودفعات الكفالة المكتملة غير قابلة للردّ عموماً. ويجوز النظر في طلبات الاسترداد للمعاملات المكررة أو غير الصحيحة، رهناً بالتحقق والقانون المعمول به. تواصل معنا فوراً مع ذكر مرجع المعاملة وتاريخها ومبلغها والسبب. وتُعاد المبالغ الموافق على ردّها إلى وسيلة الدفع الأصلية؛ ويعتمد التوقيت على مزوّد خدمة الدفع والمصرف المُصدر. وينبغي أيضاً إبلاغ الجهة المصدرة للبطاقة بالمعاملات غير المصرّح بها.'
           },
           {
-            type: 'list',
-            en: [
-              'refunds of public donations are made on the basis of the criteria set out in this policy',
-              'refunds are processed in accordance with the procedure set out below',
-              'all donors are treated with equality and fairness',
-              'the risk of misuse of charitable donations is mitigated',
-              'the integrity of our financial reporting is protected'
-            ],
-            ar: [
-              'أن يتم ردّ تبرعات الجمهور على أساس المعايير المحدّدة في هذه السياسة',
-              'أن تُعالَج عمليات الردّ وفقاً للإجراء المبيّن أدناه',
-              'أن يُعامَل جميع المتبرعين بمساواة وإنصاف',
-              'أن يُخفَّف خطر إساءة استخدام التبرعات الخيرية',
-              'أن تُصان سلامة تقاريرنا المالية'
-            ]
+            type: 'p',
+            en: 'A duplicate transaction means an unintended repeated payment; an incorrect transaction may include an unintended amount or processing error. The organisation will review the payment record and any supporting information before deciding whether a refund is appropriate. Approved refunds will be initiated through the original payment channel where possible, subject to provider rules and applicable law. The donor will be informed of the outcome. Bank processing times may vary; no fixed settlement period is promised.',
+            ar: 'المعاملة المكررة هي دفعة تكررت من غير قصد؛ وقد تشمل المعاملة غير الصحيحة مبلغاً غير مقصود أو خطأً في المعالجة. وستراجع الجمعية سجل الدفع وأي معلومات داعمة قبل أن تقرر ما إذا كان الردّ مناسباً. وسيُبدأ بردّ المبالغ الموافق عليها عبر قناة الدفع الأصلية حيثما أمكن، رهناً بقواعد مزوّد الخدمة والقانون المعمول به. وسيُبلَّغ المتبرع بالنتيجة. وقد تختلف مدد المعالجة المصرفية؛ ولا يوجد وعد بمدة تسوية محددة.'
           }
         ]
       },
       {
-        heading: { en: 'Scope', ar: 'النطاق' },
+        heading: { en: '2. Cancellation policy', ar: '٢. سياسة الإلغاء' },
         blocks: [
           {
             type: 'p',
-            en: 'This policy applies to all donors of Khittat Al Ihsan Charitable Organization.',
-            ar: 'تنطبق هذه السياسة على جميع متبرعي جمعية خطط الإحسان الخيرية.'
+            en: 'One-off donations cannot ordinarily be cancelled after successful processing, except under the refund policy or applicable law. Donors may request cancellation of future recurring sponsorship payments by contacting the organisation. Requests should be made before the next scheduled charge; payments already processed remain subject to the refund policy.',
+            ar: 'لا يمكن عادةً إلغاء التبرعات لمرة واحدة بعد معالجتها بنجاح، إلا بموجب سياسة ردّ الأموال أو القانون المعمول به. ويمكن للمتبرعين طلب إلغاء دفعات الكفالة المتكررة المستقبلية بالتواصل مع الجمعية. وينبغي تقديم الطلبات قبل موعد الخصم التالي؛ وتظل الدفعات التي سبقت معالجتها خاضعة لسياسة ردّ الأموال.'
+          },
+          {
+            type: 'p',
+            en: 'To cancel a recurring sponsorship, contact us with the donor name, sponsorship reference if available and a clear request to stop future charges. Requests should be submitted sufficiently before the next scheduled charge to allow processing. The organisation should confirm the cancellation status; if a further charge occurs, contact us promptly for review. Cancellation of future payments does not automatically reverse previous donations.',
+            ar: 'لإلغاء كفالة متكررة، تواصل معنا مع ذكر اسم المتبرع ومرجع الكفالة إن وُجد وطلب واضح بوقف الخصومات المستقبلية. وينبغي تقديم الطلبات قبل موعد الخصم التالي بوقت كافٍ لمعالجتها. وينبغي للجمعية تأكيد حالة الإلغاء؛ وإذا حدث خصم آخر، فتواصل معنا فوراً لمراجعته. ولا يؤدي إلغاء الدفعات المستقبلية تلقائياً إلى عكس التبرعات السابقة.'
           }
         ]
       },
       {
-        heading: {
-          en: 'Roles and responsibilities',
-          ar: 'الأدوار والمسؤوليات'
-        },
-        blocks: [
-          {
-            type: 'list',
-            en: [
-              'Our Board of Directors is responsible for approving this policy.',
-              'Our Executive Director, or in their absence the officer responsible for compliance, is responsible for communicating this policy to staff.',
-              'The officer responsible for compliance is responsible for ensuring this policy is reviewed periodically and published on our website for donor access.',
-              'Our front-desk officer is responsible for communicating this policy to donors.',
-              'Our finance officer is responsible for making an informed decision on each refund request and for executing approved refunds, in line with management approval protocols.'
-            ],
-            ar: [
-              'مجلس الإدارة مسؤول عن إقرار هذه السياسة.',
-              'المدير التنفيذي، أو في غيابه الموظف المسؤول عن الالتزام، مسؤول عن إبلاغ الموظفين بهذه السياسة.',
-              'الموظف المسؤول عن الالتزام مسؤول عن ضمان مراجعة هذه السياسة بشكل دوري ونشرها على موقعنا ليطّلع عليها المتبرعون.',
-              'موظف الاستقبال مسؤول عن إبلاغ المتبرعين بهذه السياسة.',
-              'الموظف المالي مسؤول عن اتخاذ قرار مدروس في كل طلب ردّ وعن تنفيذ عمليات الردّ المعتمدة، بما يتوافق مع بروتوكولات موافقة الإدارة.'
-            ]
-          }
-        ]
-      },
-      {
-        heading: { en: 'Policy details', ar: 'تفاصيل السياسة' },
+        heading: { en: '3. Exchange policy', ar: '٣. سياسة الاستبدال' },
         blocks: [
           {
             type: 'p',
-            en: 'Khittat Al Ihsan Charitable Organization accepts donations in good faith and is committed to the highest levels of transparency and accountability for the contributions we receive. With your support we are able to help people who urgently need humanitarian assistance. Generally, a donation to Khittat Al Ihsan is not refundable. Decisions on refunds are made case by case after analysing the particular circumstances of the donation. We follow the guidelines below when considering a refund request.',
-            ar: 'تقبل جمعية خطط الإحسان الخيرية التبرعات بحسن نية وتلتزم بأعلى مستويات الشفافية والمساءلة في المساهمات التي تتلقاها. وبدعمكم نتمكن من مساعدة أشخاص بحاجة ملحّة إلى المساعدة الإنسانية. وعموماً، لا يُردّ التبرع المقدَّم إلى خطط الإحسان. وتُتخذ قرارات الردّ حالةً بحالة بعد تحليل الظروف الخاصة بالتبرع. ونتّبع التوجيهات الآتية عند النظر في طلب الردّ.'
-          },
-          { type: 'h3', en: 'We will refund if', ar: 'سنردّ التبرع إذا' },
-          {
-            type: 'list',
-            en: [
-              'there was an error made by Khittat Al Ihsan Charitable Organization',
-              'the donation was made unknowingly or through fraudulent activity — for example, using a lost or stolen payment instrument. We may request further documentation to investigate the claim, and in such cases we may also report the matter to the relevant authorities.'
-            ],
-            ar: [
-              'وقع خطأ من جمعية خطط الإحسان الخيرية',
-              'تم التبرع دون علم أو من خلال نشاط تحايلي — مثلاً باستخدام وسيلة دفع مفقودة أو مسروقة. وقد نطلب مستندات إضافية للتحقيق في الادعاء، وقد نبلّغ السلطات المختصة في هذه الحالات.'
-            ]
-          },
-          { type: 'h3', en: 'We may refund if', ar: 'وقد نردّ التبرع إذا' },
-          {
-            type: 'list',
-            en: [
-              'you accidentally entered or transferred the wrong amount',
-              'you accidentally set up a recurring donation when you intended a one-off gift',
-              'there are other exceptional circumstances, for example evidence of supporter vulnerability',
-              'the request for a refund is received within 30 days of the original donation'
-            ],
-            ar: [
-              'أدخلت أو حوّلت مبلغاً خاطئاً بغير قصد',
-              'أنشأت تبرعاً متكرراً بغير قصد وكانت نيّتك تبرعاً لمرة واحدة',
-              'وُجدت ظروف استثنائية أخرى، مثل وجود دليل على هشاشة وضع الداعم',
-              'وصل طلب الردّ خلال ٣٠ يوماً من تاريخ التبرع الأصلي'
-            ]
-          }
-        ]
-      },
-      {
-        heading: { en: 'Non-refundable donations', ar: 'التبرعات غير القابلة للردّ' },
-        blocks: [
-          {
-            type: 'p',
-            en: 'We will not process a refund if:',
-            ar: 'لن نعالج طلب الردّ في الحالات الآتية:'
-          },
-          {
-            type: 'list',
-            en: [
-              'the request is made more than 30 days after the donation',
-              'there is simply a change of mind',
-              'there is no evidence that a donation was made to Khittat Al Ihsan Charitable Organization',
-              'the receipt is not in the name of the person requesting the refund',
-              'the person requesting the refund cannot provide the donation details and personal details needed to process it',
-              'the donation was made in a previous financial year and the accounts for that year have been closed and audited'
-            ],
-            ar: [
-              'قُدّم الطلب بعد أكثر من ٣٠ يوماً من التبرع',
-              'كان السبب مجرّد تغيّر في الرأي',
-              'لا يوجد دليل على أن التبرع قُدّم إلى جمعية خطط الإحسان الخيرية',
-              'لم يكن الإيصال باسم الشخص الذي يطلب الردّ',
-              'لم يتمكن طالب الردّ من تقديم تفاصيل التبرع والبيانات الشخصية اللازمة لمعالجته',
-              'كان التبرع في سنة مالية سابقة وأُقفلت حسابات تلك السنة ودُقّقت'
-            ]
+            en: 'Not applicable. No goods or commercial services are sold through the website.',
+            ar: 'لا تنطبق. لا تُباع أي سلع أو خدمات تجارية عبر الموقع.'
           },
           {
             type: 'p',
-            en: 'When a donation is refunded, any bank, transfer or payment-provider fee will not be refunded under any circumstances.',
-            ar: 'عند ردّ أي تبرع، لا تُردّ أي رسوم مصرفية أو رسوم تحويل أو رسوم مزوّد دفع بأي حال من الأحوال.'
-          }
-        ]
-      },
-      {
-        heading: { en: 'Procedure', ar: 'الإجراء' },
-        blocks: [
-          {
-            type: 'p',
-            en: 'To request a refund, a donor may write to us by email, use the contact form on our website, telephone us, or visit our office in Tripoli in person. We will ask for the following information in order to complete the refund:',
-            ar: 'لطلب الردّ، يمكن للمتبرع مراسلتنا بالبريد الإلكتروني، أو استخدام نموذج التواصل على موقعنا، أو الاتصال بنا هاتفياً، أو زيارة مكتبنا في طرابلس شخصياً. وسنطلب المعلومات الآتية لإتمام عملية الردّ:'
-          },
-          {
-            type: 'list',
-            en: [
-              'your name, or the name of the donor if you are authorised to request the refund on their behalf',
-              'contact details of the donor — phone, email and address',
-              'the date of the donation',
-              'the amount donated',
-              'the receipt or transfer reference number',
-              'the nature of the error',
-              'any other information you think we should know'
-            ],
-            ar: [
-              'اسمك، أو اسم المتبرع إذا كنت مفوّضاً بطلب الردّ بالنيابة عنه',
-              'بيانات الاتصال بالمتبرع — الهاتف والبريد الإلكتروني والعنوان',
-              'تاريخ التبرع',
-              'المبلغ المتبرَّع به',
-              'رقم الإيصال أو مرجع التحويل',
-              'طبيعة الخطأ',
-              'أي معلومات أخرى ترى أنه ينبغي أن نعرفها'
-            ]
-          },
-          {
-            type: 'p',
-            en: 'Should a refund be approved, any original receipt issued for the incorrect amount immediately becomes void and invalid. After receiving your request we will determine whether the donation is refundable. A refund of a donation made by bank transfer will only be returned to the same account it was sent from. While our standard practice is not to refund cash donations, where a cash donation is exceptionally agreed to be refunded it will be paid to the donor’s bank account and not in cash.',
-            ar: 'في حال الموافقة على الردّ، يصبح أي إيصال أصلي صادر بالمبلغ الخاطئ باطلاً وغير صالح فوراً. وبعد تلقّي طلبك سنحدّد ما إذا كان التبرع قابلاً للردّ. ولا يُردّ التبرع المقدَّم بالتحويل المصرفي إلا إلى الحساب نفسه الذي أُرسل منه. ومع أن ممارستنا المعتادة هي عدم ردّ التبرعات النقدية، فإذا تمت الموافقة استثناءً على ردّ تبرع نقدي، فسيُدفَع إلى حساب المتبرع المصرفي وليس نقداً.'
-          }
-        ]
-      },
-      {
-        heading: { en: 'Disclaimer', ar: 'تنبيه' },
-        blocks: [
-          {
-            type: 'list',
-            en: [
-              'Khittat Al Ihsan Charitable Organization reserves the right to refuse a refund unless it is due to an error on our part.',
-              'Bank, transfer and payment-provider fees are not refunded when a donation is refunded.',
-              'It is the donor’s responsibility to review this Refund Policy, available on our website, before making a donation.',
-              'Project-specific donations — such as one-to-one orphan sponsorship, medical procedures or construction work — will not be refunded once the funds have been committed to the project.'
-            ],
-            ar: [
-              'تحتفظ جمعية خطط الإحسان الخيرية بالحق في رفض الردّ ما لم يكن ناتجاً عن خطأ من جانبنا.',
-              'لا تُردّ الرسوم المصرفية ورسوم التحويل ورسوم مزوّدي الدفع عند ردّ أي تبرع.',
-              'تقع على المتبرع مسؤولية مراجعة سياسة ردّ التبرعات هذه، المتوفرة على موقعنا، قبل التبرع.',
-              'لا تُردّ التبرعات المخصّصة لمشروع معيّن — مثل كفالة يتيم فرديّة أو عمل طبي أو أعمال بناء — بعد تخصيص الأموال للمشروع.'
-            ]
+            en: 'As donations are not purchases, there is no product return, replacement or exchange process. Requests concerning an incorrect donation designation may be reviewed separately in accordance with donor restrictions and applicable law.',
+            ar: 'بما أن التبرعات ليست عمليات شراء، فلا توجد إجراءات لإرجاع المنتجات أو استبدالها أو تبديلها. ويجوز مراجعة الطلبات المتعلقة بتخصيص تبرع غير صحيح بشكل منفصل، وفقاً لقيود المتبرع والقانون المعمول به.'
           }
         ]
       },
       {
         heading: {
-          en: 'Related policies and documents',
-          ar: 'سياسات ومستندات ذات صلة'
+          en: '4. General conditions and contact',
+          ar: '٤. الشروط العامة والاتصال'
         },
         blocks: [
           {
-            type: 'list',
-            en: [
-              'Complaints and Whistleblower Reporting Policy',
-              'Communications and Ethical Fundraising Policy',
-              'Cash handling procedures',
-              'Anti-fraud and anti-corruption procedures'
-            ],
-            ar: [
-              'سياسة الشكاوى والإبلاغ عن المخالفات',
-              'سياسة التواصل وجمع التبرعات الأخلاقي',
-              'إجراءات التعامل مع النقد',
-              'إجراءات مكافحة الغش والفساد'
-            ]
+            type: 'p',
+            en: 'Requests are subject to transaction verification. Do not provide full card numbers or security codes. Nothing in this policy limits mandatory legal rights. Meetien Street, Al-Mohntazah Building, Ground Floor, Tripoli, Lebanon. Telephone: +961 6 210607. Email: info@khittatalihsan.org.lb.',
+            ar: 'تخضع الطلبات للتحقق من المعاملة. ولا تقدّم أرقام البطاقات الكاملة أو رموز الأمان. ولا يحدّ أي نص في هذه السياسة من الحقوق القانونية الإلزامية. شارع المئتين، بناية المنتزه، الطابق الأرضي، طرابلس، لبنان. الهاتف: \u2066+961 6 210607\u2069. البريد الإلكتروني: \u2066info@khittatalihsan.org.lb\u2069.'
+          },
+          {
+            type: 'p',
+            en: 'For refund or cancellation requests, contact the organisation using the details above and retain any correspondence or confirmation. The organisation may request limited additional information to verify the transaction. Donors who suspect unauthorized card use should notify their card issuer promptly. Nothing prevents a donor from exercising applicable statutory or cardholder rights.',
+            ar: 'لطلبات الاسترداد أو الإلغاء، تواصل مع الجمعية باستخدام البيانات أعلاه واحتفظ بأي مراسلات أو تأكيدات. ويجوز للجمعية طلب معلومات إضافية محدودة للتحقق من المعاملة. وينبغي للمتبرعين الذين يشتبهون في استخدام غير مصرّح به للبطاقة إبلاغ الجهة المصدرة لبطاقتهم فوراً. ولا يمنع أي نص المتبرع من ممارسة الحقوق القانونية أو حقوق حامل البطاقة المطبّقة.'
           }
         ]
       }
